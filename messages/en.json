@@ -22,6 +22,7 @@
   },
   "sheets": {
     "hero": "Introduction",
+    "projects": "Projects",
     "business": "Business projects",
     "work": "Work projects",
     "personal": "Personal projects",
@@ -99,6 +100,7 @@
   },
   "experience": {
     "education": "Education",
+    "more": "What I did",
     "present": "present"
   },
   "contact": {

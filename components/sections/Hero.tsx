@@ -1,37 +1,31 @@
 import Link from "next/link";
-import type { Dictionary, Project } from "@/content";
+import type { Dictionary } from "@/content";
 import { person } from "@/content/shared";
 import { rich, type Locale } from "@/lib/i18n";
-import Annotation from "../patterns/Annotation";
-import DiagramThumb from "../patterns/DiagramThumb";
-import SheetFrame from "../patterns/SheetFrame";
-import SketchUnderline from "../patterns/SketchUnderline";
+import HeroParticles from "../patterns/HeroParticles";
 
-export default function Hero({ locale, t, feature }: { locale: Locale; t: Dictionary; feature: Project }) {
+export default function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const [first, ...rest] = person.name.split(" ");
   return (
-    <SheetFrame sheet="hero" locale={locale} t={t} heading={false}>
-      <div className="hero">
-        <h1>
-          <SketchUnderline id="hero-name">{person.name}</SketchUnderline>
-        </h1>
-        <span className="role">{rich(t.hero.role)}</span>
-        <p className="statement">{rich(t.hero.statement)}</p>
-        <div className="link-row">
-          <Link className="lk b" href="#business">
-            {t.hero.ctaProjects}
-          </Link>
-          <Link className="lk b" href="#contact">
-            {t.hero.ctaContact}
-          </Link>
-        </div>
-        <p className="scroll-cue" aria-hidden="true">
-          [v]
-        </p>
-        <Link className="hero-figure" href={`/${locale}/projects/${feature.slug}`} aria-label={t.hero.figure}>
-          <DiagramThumb id="hero" data={feature.architecture} labels />
+    <section id="hero" className="hero" aria-label={t.sheets.hero}>
+      <span className="role">{rich(t.hero.role)}</span>
+      <h1>
+        <span data-line>{first.toUpperCase()}</span>
+        <span data-line>{rest.join(" ").toUpperCase()}</span>
+      </h1>
+      <HeroParticles />
+      <p className="statement">{rich(t.hero.statement)}</p>
+      <div className="link-row">
+        <Link className="btn solid" href="#business">
+          {t.hero.ctaProjects}
         </Link>
-        <Annotation id="hero-note">{t.hero.note}</Annotation>
+        <Link className="btn" href="#contact">
+          {t.hero.ctaContact}
+        </Link>
       </div>
-    </SheetFrame>
+      <Link className="scroll-cue" href="#business" aria-hidden="true" tabIndex={-1}>
+        <span>{locale === "id" ? "gulir" : "scroll"}</span>
+      </Link>
+    </section>
   );
 }

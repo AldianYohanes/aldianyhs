@@ -5,10 +5,18 @@ import { rich, type Locale } from "@/lib/i18n";
 import SheetFrame from "../patterns/SheetFrame";
 import TechChip from "../patterns/TechChip";
 
+const allSkills = Object.values(skillItems).flat();
+
 export default function Skills({ locale, t, groups }: { locale: Locale; t: Dictionary; groups: SkillGroupText[] }) {
   return (
     <SheetFrame sheet="skills" locale={locale} t={t}>
-      <p className="lede prose">{t.skills.intro}</p>
+      <div className="marquee" aria-hidden="true">
+        <ul className="marquee-track">
+          {[...allSkills, ...allSkills].map((s, i) => (
+            <TechChip key={`${s}-${i}`} name={s} />
+          ))}
+        </ul>
+      </div>
       <div className="skill-grid">
         {groups.map((g) => (
           <section key={g.id} className="skill-group">

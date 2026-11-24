@@ -1,11 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Dictionary, Project } from "@/content";
 import type { SheetId } from "@/content/types";
 import { plain, rich, type Locale } from "@/lib/i18n";
-import Annotation from "../patterns/Annotation";
 import ProjectArt from "../art/ProjectArt";
-import SheetFrame from "../patterns/SheetFrame";
+import DeviceFrame from "../patterns/DeviceFrame";
+import DiagramThumb from "../patterns/DiagramThumb";
 import TechChip from "../patterns/TechChip";
 
 interface Props {
@@ -13,51 +14,76 @@ interface Props {
   locale: Locale;
   t: Dictionary;
   projects: Project[];
-  /** At most one note per sheet, and only where it says something the list does not. */
-  note?: boolean;
+  /** The first group also carries the section label for the whole project list. */
+  first?: boolean;
 }
 
 const stateIcon = { active: "[~]", done: "[x]" } as const;
 
-export default function ProjectSheet({ sheet, locale, t, projects, note }: Props) {
+/** One big card per project: facts and links on one side, the real app (or its drawing) on the other, the architecture below. */
+export default function ProjectSheet({ sheet, locale, t, projects, first }: Props) {
   const list = projects.filter((p) => p.sheet === sheet);
+  if (list.length === 0) return null;
   return (
-    <SheetFrame sheet={sheet} locale={locale} t={t}>
-      <p className="lede prose">{rich(t.projects.intro[sheet])}</p>
-      {list.length === 0 ? (
-        <p className="empty">{t.projects.empty}</p>
-      ) : (
-        list.map((p) => (
-          <div key={p.slug}>
-            <span className="rule rule-double" aria-hidden="true" />
-            <article className="proj">
-              <Link className="proj-thumb" href={`/${locale}/projects/${p.slug}`} tabIndex={-1} aria-hidden="true">
-                <ViewTransition name={`art-${p.slug}`}>
-                  <ProjectArt slug={p.slug} t={t.art} />
-                </ViewTransition>
+    <section id={sheet} className="projects" aria-labelledby={`${sheet}-title`}>
+      <header className="projects-head">
+        {first && <span className="kicker">{t.sheets.projects}</span>}
+        <h2 id={`${sheet}-title`}>{t.sheets[sheet]}</h2>
+      </header>
+      {list.map((p, i) => {
+        const shot = p.shots[0];
+        return (
+          <article key={p.slug} className={`pcard ${i % 2 ? "flip" : ""}`}>
+            <div className="pcard-main">
+              <p className="state">
+                <span className="ico" aria-hidden="true">
+                  {stateIcon[p.state]}
+                </span>{" "}
+                {t.state[p.state]}
+              </p>
+              <h3>
+                <Link href={`/${locale}/projects/${p.slug}`}>{p.name}</Link>
+              </h3>
+              <p className="pcard-tag">{rich(p.tagline)}</p>
+              <ul className="stats">
+                {p.stats.map((s) => (
+                  <li key={s.value}>
+                    <strong>{s.value}</strong>
+                    <span>{rich(s.label)}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul className="chips" aria-label={plain(t.projects.stack)}>
+                {p.stack.map((s) => (
+                  <TechChip key={s} name={s} />
+                ))}
+              </ul>
+              <Link className="btn solid" href={`/${locale}/projects/${p.slug}`}>
+                {t.projects.open}
               </Link>
-              <div className="proj-main">
-                <p className="state">
-                  <span className="ico" aria-hidden="true">
-                    {stateIcon[p.state]}
-                  </span>{" "}
-                  {t.state[p.state]}
-                </p>
-                <h3>
-                  <Link href={`/${locale}/projects/${p.slug}`}>{p.name}</Link>
-                </h3>
-                <p className="prose">{rich(p.tagline)}</p>
-                <ul className="chips" aria-label={plain(t.projects.stack)}>
-                  {p.stack.map((s) => (
-                    <TechChip key={s} name={s} />
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </div>
-        ))
-      )}
-      {note && <Annotation id={`${sheet}-note`}>{t.projects.note}</Annotation>}
-    </SheetFrame>
+            </div>
+            <div className="pcard-visual">
+              <ViewTransition name={`art-${p.slug}`}>
+                {shot ? (
+                  <DeviceFrame>
+                    <Image src={shot.src} width={shot.w} height={shot.h} alt={p.shotAlts[0]} sizes="(min-width: 58rem) 55vw, 100vw" />
+                  </DeviceFrame>
+                ) : (
+                  <div className="art-panel">
+                    <ProjectArt slug={p.slug} t={t.art} />
+                  </div>
+                )}
+              </ViewTransition>
+            </div>
+            <figure className="pcard-diagram">
+              <figcaption>
+                <span className="kicker">{t.project.architecture}</span>
+              </figcaption>
+              <DiagramThumb id={`card-${p.slug}`} data={p.architecture} labels />
+            </figure>
+          </article>
+        );
+      })}
+    </section>
   );
 }

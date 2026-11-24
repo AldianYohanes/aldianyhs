@@ -17,7 +17,7 @@ export default async function DiagramThumb({ id, data, labels = false }: Props) 
     <svg className="dg thumb" viewBox={`0 0 ${l.width} ${l.height}`} style={labels ? { width: l.width, maxWidth: "100%" } : undefined} aria-hidden="true" focusable="false">
       {l.edges.map((e, i) => (
         <g key={i} className={`edge${e.optional ? " opt" : ""}`}>
-          <path className="base" d={e.d} />
+          <path className="base" d={e.d} pathLength={1} />
         </g>
       ))}
       {l.nodes.map((n) => (

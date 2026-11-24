@@ -22,6 +22,7 @@
   },
   "sheets": {
     "hero": "Perkenalan",
+    "projects": "Proyek",
     "business": "Proyek bisnis",
     "work": "Proyek kerja",
     "personal": "Proyek pribadi",
@@ -99,6 +100,7 @@
   },
   "experience": {
     "education": "Pendidikan",
+    "more": "Yang saya kerjakan",
     "present": "sekarang"
   },
   "contact": {

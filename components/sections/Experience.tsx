@@ -32,11 +32,14 @@ export default function Experience({ locale, t, experience, education }: Props) 
               <div>
                 <h3>{rich(e.role)}</h3>
                 <p className="org">{rich(e.org)}</p>
-                <ul className="bullets prose">
-                  {e.points.map((p, i) => (
-                    <li key={i}>{rich(p)}</li>
-                  ))}
-                </ul>
+                <details className="more">
+                  <summary>{t.experience.more}</summary>
+                  <ul className="bullets prose">
+                    {e.points.map((p, i) => (
+                      <li key={i}>{rich(p)}</li>
+                    ))}
+                  </ul>
+                </details>
               </div>
             </article>
           </div>

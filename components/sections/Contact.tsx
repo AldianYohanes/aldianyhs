@@ -19,7 +19,7 @@ export default function Contact({ locale, t }: { locale: Locale; t: Dictionary }
   ];
   return (
     <SheetFrame sheet="contact" locale={locale} t={t}>
-      <p className="lede prose">{rich(t.contact.intro)}</p>
+      <p className="contact-intro">{rich(t.contact.intro)}</p>
       <ul className="contact-list">
         {rows.map((r) => (
           <li key={r.value}>

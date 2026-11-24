@@ -8,23 +8,21 @@ export default function Certifications({ locale, t }: { locale: Locale; t: Dicti
   const month = new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" });
   return (
     <SheetFrame sheet="certifications" locale={locale} t={t}>
-      <p className="prose">{t.certifications.intro}</p>
       {certifications.length === 0 ? (
         <p className="empty">{t.certifications.empty}</p>
       ) : (
-        <dl className="rows">
+        <ul className="cert-grid">
           {certifications.map((c) => (
-            <div key={`${c.date}-${c.title}`} style={{ display: "contents" }}>
-              <dt className="m">
-                <time dateTime={c.date}>{month.format(new Date(`${c.date}-01`))}</time>
-              </dt>
+            <li key={`${c.date}-${c.title}`} className="cert">
+              <time className="m" dateTime={c.date}>
+                {month.format(new Date(`${c.date}-01`))}
+              </time>
               {/* Certificate titles are official English names. */}
-              <dd lang="en">
-                {c.title} <span className="m">{c.issuer}</span>
-              </dd>
-            </div>
+              <strong lang="en">{c.title}</strong>
+              <span className="m">{c.issuer}</span>
+            </li>
           ))}
-        </dl>
+        </ul>
       )}
       <Annotation id="certifications-note">{t.certifications.note}</Annotation>
     </SheetFrame>
