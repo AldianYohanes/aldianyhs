@@ -1,0 +1,30 @@
+import { notFound } from "next/navigation";
+import { getContent, getDictionary, getProjects } from "@/content";
+import { hasLocale } from "@/lib/i18n";
+import Certifications from "@/components/sections/Certifications";
+import Contact from "@/components/sections/Contact";
+import Experience from "@/components/sections/Experience";
+import Hero from "@/components/sections/Hero";
+import ProjectSheet from "@/components/sections/ProjectSheet";
+import Skills from "@/components/sections/Skills";
+
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
+  const t = getDictionary(locale);
+  const content = getContent(locale);
+  const projects = getProjects(locale);
+
+  return (
+    <>
+      <Hero locale={locale} t={t} feature={projects.find((x) => x.slug === "museup-os")!} />
+      <ProjectSheet sheet="business" locale={locale} t={t} projects={projects} note />
+      <ProjectSheet sheet="work" locale={locale} t={t} projects={projects} />
+      <ProjectSheet sheet="personal" locale={locale} t={t} projects={projects} />
+      <Skills locale={locale} t={t} groups={content.skillGroups} />
+      <Certifications locale={locale} t={t} />
+      <Experience locale={locale} t={t} experience={content.experience} education={content.education} />
+      <Contact locale={locale} t={t} />
+    </>
+  );
+}
