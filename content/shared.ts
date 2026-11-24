@@ -55,7 +55,8 @@ export const projectFacts: ProjectFacts[] = [
       { src: "/images/design/iced-coffee.webp", w: 1100, h: 1467 },
       { src: "/images/design/voucher.webp", w: 1500, h: 600 },
     ],
-    shots: [],
+    // Real capture of the manager dashboard; customer names and amounts in the table are blurred.
+    shots: [{ src: "/images/museup-v1/manager-dashboard.jpg", w: 1453, h: 840 }],
   },
   {
     slug: "healthyone",

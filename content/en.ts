@@ -446,7 +446,7 @@ export const en: LocaleContent = {
           }
         ]
       },
-      shotAlts: [],
+      shotAlts: ["The MuseUp v1 manager dashboard: today's figures, top products and a table of recent orders with customer names and amounts blurred."],
       brandAlts: ["Iced coffee with coffee beans scattered around the cup", "Alleyway Muse 50% off voucher with line illustrations"],
     },
     {

@@ -445,7 +445,7 @@ export const id: LocaleContent = {
           }
         ]
       },
-      shotAlts: [],
+      shotAlts: ["Dasbor manajer MuseUp v1: angka hari ini, produk terlaris, dan tabel pesanan terbaru dengan nama pelanggan dan jumlahnya diburamkan."],
       brandAlts: ["Es kopi dengan biji kopi bertebaran di sekitar gelas", "Voucher diskon 50% Alleyway Muse dengan ilustrasi garis"],
     },
     {
