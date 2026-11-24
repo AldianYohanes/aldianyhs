@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "title": "Aldian Yohanes, <en>full-stack developer</en>",
+    "titleTemplate": "%s | Aldian Yohanes",
+    "description": "Portofolio Aldian Yohanes, <en>full-stack developer</en> di Jakarta. Setiap proyek dijelaskan lewat arsitekturnya dan keputusan di baliknya."
+  },
+  "a11y": {
+    "skip": "Lompat ke konten",
+    "external": "(dibuka di tab baru)"
+  },
+  "nav": {
+    "label": "Lembar",
+    "menu": "Menu",
+    "menuLabel": "Buka daftar lembar",
+    "home": "Aldian Yohanes"
+  },
+  "controls": {
+    "language": "Ganti bahasa ke Inggris",
+    "theme": "Ganti tema",
+    "themeToLight": "Ganti ke tema terang",
+    "themeToDark": "Ganti ke tema gelap"
+  },
+  "sheets": {
+    "hero": "Perkenalan",
+    "business": "Proyek bisnis",
+    "work": "Proyek kerja",
+    "personal": "Proyek pribadi",
+    "skills": "Keahlian",
+    "certifications": "Sertifikasi",
+    "experience": "Pengalaman",
+    "contact": "Kontak"
+  },
+  "titleblock": {
+    "sheet": "Lembar",
+    "title": "Judul",
+    "revised": "Direvisi",
+    "locale": "Bahasa",
+    "localeName": "Indonesia"
+  },
+  "hero": {
+    "role": "<en>Full-stack developer</en>, Jakarta",
+    "statement": "Saya membuat perangkat lunak untuk operasional nyata, dan saya sendiri menjalankan salah satu operasional itu. Itu yang membuat hasil kerjanya jujur.",
+    "note": "Setiap halaman proyek dimulai dari arsitekturnya, bukan tangkapan layar. Strukturnya yang paling layak dibaca.",
+    "figure": "Arsitektur MuseUp OS. Buka halaman proyeknya.",
+    "ctaProjects": "Lihat proyek",
+    "ctaContact": "Hubungi saya"
+  },
+  "projects": {
+    "intro": {
+      "business": "Sistem yang saya bangun untuk bisnis yang saya jalankan.",
+      "work": "Pekerjaan dari magang saya. Sifatnya privat, jadi hanya konsepnya yang ditulis.",
+      "personal": "Penelitian dan tugas kuliah yang saya kerjakan sendiri."
+    },
+    "note": "Repositori proyek bisnis dan magang tidak dibuka untuk umum. Sebagai gantinya, keputusannya saya tulis.",
+    "status": "Status",
+    "stack": "<en>Stack</en>",
+    "open": "Buka halaman proyek",
+    "empty": "Belum ada proyek di lembar ini."
+  },
+  "project": {
+    "back": "Kembali ke daftar lembar",
+    "summary": "Ringkasan",
+    "role": "Peran",
+    "status": "Status",
+    "stack": "<en>Tech stack</en>",
+    "flow": "Alur",
+    "architecture": "Arsitektur",
+    "skills": "Keahlian yang dipakai",
+    "decisions": "Bagaimana keputusannya diambil",
+    "lessons": "Yang saya pelajari",
+    "repository": "Repositori",
+    "repositoryOpen": "Buka di <en>GitHub</en>",
+    "repositoryPrivate": "Repositorinya privat.",
+    "screenshot": "Tangkapan layar",
+    "screenshotEmpty": "Belum ada tangkapan layar yang dipublikasikan untuk proyek ini.",
+    "highlights": "Poin utama",
+    "caseStudy": "Studi kasus",
+    "brand": "Bisnis di baliknya"
+  },
+  "diagram": {
+    "hint": "Arahkan kursor atau fokus ke sebuah simpul untuk menelusuri sambungannya. Tekan simpul untuk menyematkan keterangannya. Tombol panah berpindah antar simpul.",
+    "readAsText": "Baca sebagai teks",
+    "to": "ke",
+    "optional": "opsional",
+    "step": "Langkah",
+    "pinned": "Disematkan",
+    "nothingPinned": "Belum ada simpul yang disematkan. Tekan sebuah simpul untuk membaca fungsinya.",
+    "legendSolid": "Garis penuh: jalur utama",
+    "legendDashed": "Garis putus-putus: opsional atau tidak serentak"
+  },
+  "skills": {
+    "intro": "Alat yang pernah saya pakai sampai jadi produk, dikelompokkan menurut fungsinya."
+  },
+  "certifications": {
+    "intro": "Kursus dan tes yang berkaitan dengan pekerjaan perangkat lunak.",
+    "note": "Hasil <en>TOEFL</en> Oktober 2023 berlaku dua tahun, jadi anggap itu riwayat.",
+    "issuer": "Penerbit",
+    "empty": "Belum ada sertifikasi yang dicantumkan."
+  },
+  "experience": {
+    "education": "Pendidikan",
+    "present": "sekarang"
+  },
+  "contact": {
+    "intro": "Cara tercepat menghubungi saya adalah lewat surel. Setiap pesan saya baca dan saya jawab dalam beberapa hari.",
+    "email": "Surel",
+    "github": "<en>GitHub</en>",
+    "linkedin": "<en>LinkedIn</en>",
+    "instagram": "<en>Instagram</en>",
+    "cv": "Unduh <en>CV</en>"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "text": "Alamat ini tidak ada di situs. Halamannya mungkin sudah dipindah, atau tautannya salah ketik.",
+    "home": "Ke beranda",
+    "figure": "Gambar selembar kertas dengan satu sudut yang hilang"
+  },
+  "og": {
+    "tagline": "<en>Full-stack developer</en>. Arsitektur lebih dulu."
+  },
+  "state": {
+    "active": "Berjalan",
+    "done": "Selesai"
+  },
+  "art": {
+    "museup-os": {
+      "alt": "Denah tiga cabang di sekitar ruang stok pusat, dengan jalur minuman dari stok sampai pelanggan.",
+      "n1": "stok per lot",
+      "n2": "tetap jalan tanpa koneksi",
+      "n3": "server hitung ulang harga"
+    },
+    "museup-v1": {
+      "alt": "Antrean kartu pesanan yang bergerak dari tertunda, ke antrean staf, lalu ke kartu resep.",
+      "n1": "tertunda",
+      "n2": "antrean",
+      "n3": "kartu resep"
+    },
+    "stokgent": {
+      "alt": "Gambar teknik cakram rem, filter oli, dan pegas suspensi, masing-masing diberi nama agen yang menanganinya.",
+      "n1": "router memilih bagian",
+      "n2": "query: hanya membaca",
+      "n3": "transaksi: butuh PIN"
+    },
+    "healthyone": {
+      "alt": "Satu aplikasi shell terhubung ke empat repositori front end. Yang pertama sudah terpasang; tiga lainnya direncanakan.",
+      "n1": "aplikasi shell",
+      "n2": "remote terverifikasi",
+      "n3": "remote rencana"
+    },
+    "notulax": {
+      "alt": "Gelombang suara dipotong-potong, lalu baris transkrip, lalu tiga poin ringkasan.",
+      "n1": "potongan 29 detik",
+      "n2": "transkrip",
+      "n3": "ringkasan"
+    }
+  },
+  "scene": {
+    "cover": "Gambarnya",
+    "bom": "Daftar bagian",
+    "scroll": "Gulir untuk membuka gambar",
+    "layers": {
+      "museup-os": {
+        "screens": {
+          "title": "Layar POS",
+          "text": "Layar <en>React</en> untuk penjualan, pembayaran, antrean, utang, dan sesi kas. Formulir dikirim lewat <en>ActionForm</en>."
+        },
+        "action": {
+          "title": "Satu pintu penulisan",
+          "text": "runCommand() membaca formulir dan menurunkan kunci <en>idempotency</en>. requireStaff() memeriksa siapa yang masuk sebelum apa pun berjalan."
+        },
+        "kernel": {
+          "title": "Kernel dan can()",
+          "text": "Kernel perintah: aktor, kapabilitas, gerbang persetujuan, dan galat bertipe. <en>can()</en> adalah fungsi paling banyak terhubung di kode."
+        },
+        "domain": {
+          "title": "Perintah domain",
+          "text": "Penjualan, inventaris, katalog, penggajian, delegasi, keuangan, dan lainnya, masing-masing ditulis sebagai perintah di packages/core."
+        },
+        "db": {
+          "title": "Postgres",
+          "text": "Perintah mencapai basis data lewat getDb(). Skema Drizzle ada di packages/db."
+        },
+        "offline": {
+          "title": "Offline dan sinkronisasi",
+          "text": "<en>Dexie</en> (posDb) menyimpan <en>snapshot</en> katalog dan <en>outbox</en> di perangkat. Rute <en>snapshot</en> dan <en>sync</en> menyegarkan katalog dan memasukkan <en>outbox</en>."
+        },
+        "pay": {
+          "title": "Pembayaran QRIS",
+          "text": "Rute <en>QRIS</en> membuat tagihan dan <en>webhook</en> Midtrans di situs publik mengonfirmasinya."
+        }
+      },
+      "museup-v1": {
+        "route": {
+          "title": "Rute aplikasi",
+          "text": "Rute di src/app dibuat tipis. Rute membungkus komponen modul, dan <en>layout</en> serta middleware.ts membatasi akses menurut peran."
+        },
+        "module": {
+          "title": "Modul (MVC)",
+          "text": "Tiap fitur punya komponen (<en>view</en>), <en>service hook</en> (<en>controller</en>), dan Data/State.ts (<en>model</en>), plus pembungkus tabel <en>DataView</en>."
+        },
+        "data": {
+          "title": "Dua jalan ke data",
+          "text": "<en>Hook</en> membaca Supabase langsung di bawah <en>row-level security</en>, atau memanggil rute API yang memakai klien admin saat butuh validasi."
+        },
+        "wa": {
+          "title": "Layanan WhatsApp",
+          "text": "Layanan <en>Node</en> terpisah mendengarkan pesanan baru lewat Supabase <en>Realtime</en> dan mengirimnya ke obrolan WhatsApp."
+        },
+        "proto": {
+          "title": "Prototipe Flutter",
+          "text": "Prototipe keanggotaan awal dengan <en>backend</en> Express dan Postgres kecil. Hanya sampai dua layar lalu ditinggalkan."
+        }
+      },
+      "healthyone": {
+        "shell": {
+          "title": "Aplikasi shell",
+          "text": "Aplikasi Next.js yang memegang <en>provider</en> dan <en>routing</en>. <en>Registry</en> memetakan path ke modul <en>remote</en> dan <en>loader runtime</en> mengambilnya."
+        },
+        "remotes": {
+          "title": "Repositori front end",
+          "text": "Empat repositori <en>front end</en> berada di balik <en>shell</en>. Yang pertama adalah <en>remote</en> pertama dan sudah terverifikasi di peramban; tiga lainnya direncanakan."
+        },
+        "flutter": {
+          "title": "Aplikasi Flutter",
+          "text": "Mengurus login dan navigasi, menanam halaman web di <en>iframe</en>, dan menyinkronkan judul serta riwayat lewat <en>postMessage</en>."
+        },
+        "api": {
+          "title": "Backend inti",
+          "text": "<en>REST</en> dengan <en>header</en> token. <en>Shell</en> membaca token dan <en>remote</en> memakainya untuk memanggil API."
+        }
+      },
+      "stokgent": {
+        "browser": {
+          "title": "Agen di peramban",
+          "text": "ChatWindow memulai runAgentTurnInner, yang meminta <en>router</en> memilih agen <en>query</en>, agen transaksi, atau penolakan, lalu memanggil <en>tool</en> dalam satu putaran."
+        },
+        "llm": {
+          "title": "Model di perangkat",
+          "text": "<en>WebLLM</en> menjalankan <en>Qwen</en> di <en>GPU</en> lokal lewat <en>WebGPU</en>, tiga tingkat yang turun otomatis bila <en>GPU</en> kecil."
+        },
+        "tools": {
+          "title": "Route handler",
+          "text": "Rute Next.js di bawah /api/agent/tools memeriksa staf dan memakai klien admin. Agen tidak pernah menulis langsung ke basis data."
+        },
+        "pin": {
+          "title": "Konfirmasi PIN",
+          "text": "Setiap perubahan stok dari <en>chat</en> butuh <en>PIN</en> staf sebelum ditulis."
+        },
+        "db": {
+          "title": "Supabase",
+          "text": "<en>Postgres</en> dengan <en>row-level security</en> per bisnis, ditambah log audit aksi agen."
+        },
+        "admin": {
+          "title": "Modul admin dan POS",
+          "text": "Aplikasi yang sama juga punya layar stok, POS, staf, dan laporan, dibangun sebagai modul dengan tabel <en>SWR</en>."
+        },
+        "cron": {
+          "title": "Pemantau harian",
+          "text": "<en>Vercel Cron</en> berjalan pukul 06.00. Agen pemantau hanya membaca: menulis saran dan notifikasi, tidak pernah stok."
+        }
+      },
+      "notulax": {
+        "ui": {
+          "title": "Halaman Streamlit",
+          "text": "Mengunggah berkas audio lalu menampilkan transkrip dan ringkasan, dengan tombol unduh."
+        },
+        "api": {
+          "title": "Endpoint FastAPI",
+          "text": "Satu <en>endpoint</en>, transkripsi dan ringkasan, memeriksa ekstensi berkas lalu menjalankan seluruh alurnya."
+        },
+        "audio": {
+          "title": "Persiapan audio",
+          "text": "Diubah ke <en>mono</en> 16 kHz dengan <en>pydub</en> dan dipotong per 29 detik."
+        },
+        "asr": {
+          "title": "Whisper large",
+          "text": "Mentranskripsikan tiap potongan, dipakai tanpa <en>fine-tuning</en> pada Bahasa Indonesia."
+        },
+        "nlp": {
+          "title": "Bersihkan dan ringkas",
+          "text": "Pembersihan <en>regex</en> menghapus kata berulang, lalu IndoBART v2 menulis ringkasan: 40 sampai 150 token, 4 <en>beam</en>."
+        },
+        "host": {
+          "title": "Hosting",
+          "text": "Berjalan di Google Colab dan dijangkau lewat ngrok."
+        }
+      }
+    }
+  }
+}

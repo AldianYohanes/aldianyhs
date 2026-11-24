@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "title": "Aldian Yohanes, full-stack developer",
+    "titleTemplate": "%s | Aldian Yohanes",
+    "description": "Portfolio of Aldian Yohanes, a full-stack developer in Jakarta. Projects are explained through their architecture and the decisions behind it."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "external": "(opens in a new tab)"
+  },
+  "nav": {
+    "label": "Sheets",
+    "menu": "Menu",
+    "menuLabel": "Open the sheet list",
+    "home": "Aldian Yohanes"
+  },
+  "controls": {
+    "language": "Switch language to Indonesian",
+    "theme": "Switch theme",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme"
+  },
+  "sheets": {
+    "hero": "Introduction",
+    "business": "Business projects",
+    "work": "Work projects",
+    "personal": "Personal projects",
+    "skills": "Skills",
+    "certifications": "Certifications",
+    "experience": "Experience",
+    "contact": "Contact"
+  },
+  "titleblock": {
+    "sheet": "Sheet",
+    "title": "Title",
+    "revised": "Revised",
+    "locale": "Language",
+    "localeName": "English"
+  },
+  "hero": {
+    "role": "Full-stack developer, Jakarta",
+    "statement": "I build software for real operations, and I run one of those operations myself. That keeps the work honest.",
+    "note": "Each project page starts with its architecture, not a screenshot. The structure is the part worth reading.",
+    "figure": "Architecture of MuseUp OS. Open the project page.",
+    "ctaProjects": "See the projects",
+    "ctaContact": "Get in touch"
+  },
+  "projects": {
+    "intro": {
+      "business": "Systems built for a business I run.",
+      "work": "Work from my internship. Private, so concepts only.",
+      "personal": "Research and course work, built on my own."
+    },
+    "note": "Repositories for business and internship work stay private. The decisions are written up instead.",
+    "status": "Status",
+    "stack": "Stack",
+    "open": "Open the project page",
+    "empty": "No projects on this sheet yet."
+  },
+  "project": {
+    "back": "Back to the sheets",
+    "summary": "Summary",
+    "role": "Role",
+    "status": "Status",
+    "stack": "Tech stack",
+    "flow": "Flow",
+    "architecture": "Architecture",
+    "skills": "Skills needed",
+    "decisions": "How it was decided",
+    "lessons": "What I took from it",
+    "repository": "Repository",
+    "repositoryOpen": "Open on GitHub",
+    "repositoryPrivate": "The repository is private.",
+    "screenshot": "Screenshot",
+    "screenshotEmpty": "No screenshot is published for this project.",
+    "highlights": "Key points",
+    "caseStudy": "Case study",
+    "brand": "The business behind it"
+  },
+  "diagram": {
+    "hint": "Hover or focus a node to trace its links. Press a node to pin its details. Arrow keys move between nodes.",
+    "readAsText": "Read as text",
+    "to": "to",
+    "optional": "optional",
+    "step": "Step",
+    "pinned": "Pinned",
+    "nothingPinned": "No node is pinned. Press a node to read what it does.",
+    "legendSolid": "Solid line: main path",
+    "legendDashed": "Dashed line: optional or asynchronous"
+  },
+  "skills": {
+    "intro": "Tools I have shipped something with, grouped by what they do."
+  },
+  "certifications": {
+    "intro": "Courses and tests relevant to software work.",
+    "note": "The TOEFL result from October 2023 was valid for two years, so read it as history.",
+    "issuer": "Issuer",
+    "empty": "No certifications listed yet."
+  },
+  "experience": {
+    "education": "Education",
+    "present": "present"
+  },
+  "contact": {
+    "intro": "The quickest way to reach me is email. I read every message and answer within a few days.",
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "cv": "Download CV"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not exist on the site. It may have moved, or the link may be mistyped.",
+    "home": "Go to the home page",
+    "figure": "A drawing of a sheet with a missing corner"
+  },
+  "og": {
+    "tagline": "Full-stack developer. Architecture first."
+  },
+  "state": {
+    "active": "In progress",
+    "done": "Finished"
+  },
+  "art": {
+    "museup-os": {
+      "alt": "Floor plan of three branches around a central stock room, with a drink's path from stock to the customer.",
+      "n1": "stock by lot",
+      "n2": "works offline",
+      "n3": "server rechecks the price"
+    },
+    "museup-v1": {
+      "alt": "A queue of order cards moving from pending, to the staff queue, to the recipe card.",
+      "n1": "pending",
+      "n2": "queue",
+      "n3": "recipe card"
+    },
+    "stokgent": {
+      "alt": "Technical drawing of a brake disc, an oil filter and a suspension spring, each tagged with the agent that handles it.",
+      "n1": "router picks the part",
+      "n2": "query: read only",
+      "n3": "transaction: needs a PIN"
+    },
+    "healthyone": {
+      "alt": "One shell app connected to four front-end repositories. The first is plugged in; the other three are planned.",
+      "n1": "shell app",
+      "n2": "verified remote",
+      "n3": "planned remotes"
+    },
+    "notulax": {
+      "alt": "A sound wave cut into chunks, then transcript lines, then three summary points.",
+      "n1": "29 s chunks",
+      "n2": "transcript",
+      "n3": "summary"
+    }
+  },
+  "scene": {
+    "cover": "The drawing",
+    "bom": "Parts list",
+    "scroll": "Scroll to open the drawing",
+    "layers": {
+      "museup-os": {
+        "screens": {
+          "title": "POS screens",
+          "text": "React screens for sales, payment, queue, debts and cash sessions. Forms submit through ActionForm."
+        },
+        "action": {
+          "title": "One door for writes",
+          "text": "runCommand() reads the form and derives an idempotency key. requireStaff() checks who is signed in before anything runs."
+        },
+        "kernel": {
+          "title": "Kernel and can()",
+          "text": "The command kernel: actor, capabilities, approval gate and typed errors. can() is the most connected function in the code base."
+        },
+        "domain": {
+          "title": "Domain commands",
+          "text": "Sales, inventory, catalog, payroll, delegation, finance and more, each written as commands in packages/core."
+        },
+        "db": {
+          "title": "Postgres",
+          "text": "Commands reach the database through getDb(). Drizzle schemas live in packages/db."
+        },
+        "offline": {
+          "title": "Offline and sync",
+          "text": "Dexie (posDb) keeps a catalog snapshot and an outbox on the device. The snapshot and sync routes refresh the catalog and ingest the outbox."
+        },
+        "pay": {
+          "title": "QRIS payments",
+          "text": "A QRIS route creates the charge and a Midtrans webhook on the public site confirms it."
+        }
+      },
+      "museup-v1": {
+        "route": {
+          "title": "App routes",
+          "text": "Routes in src/app stay thin. They wrap a module component, and layouts and middleware.ts restrict access by role."
+        },
+        "module": {
+          "title": "Modules (MVC)",
+          "text": "Each feature has a component (view), a service hook (controller) and Data/State.ts (model), plus the DataView table wrapper."
+        },
+        "data": {
+          "title": "Two ways to data",
+          "text": "The hook reads Supabase directly under row-level security, or calls an API route that uses the admin client when it needs validation."
+        },
+        "wa": {
+          "title": "WhatsApp service",
+          "text": "A separate Node service listens to new orders through Supabase Realtime and posts them to a WhatsApp chat."
+        },
+        "proto": {
+          "title": "Flutter prototype",
+          "text": "An early membership prototype with a small Express and Postgres backend. It stayed at two screens and was dropped."
+        }
+      },
+      "healthyone": {
+        "shell": {
+          "title": "Shell app",
+          "text": "A Next.js app that owns the providers and routing. A registry maps a path to a remote module and a runtime loader fetches it."
+        },
+        "remotes": {
+          "title": "Front-end repositories",
+          "text": "Four front-end repositories sit behind the shell. The first is the first remote and is verified in the browser; the other three are planned."
+        },
+        "flutter": {
+          "title": "Flutter app",
+          "text": "Handles login and navigation, embeds web pages in an iframe and syncs titles and history with postMessage."
+        },
+        "api": {
+          "title": "Core backend",
+          "text": "REST with a token header. The shell reads the token and the remotes use it to call the API."
+        }
+      },
+      "stokgent": {
+        "browser": {
+          "title": "Agents in the browser",
+          "text": "ChatWindow starts runAgentTurnInner, which asks the router to pick the query agent, the transaction agent or a refusal, and calls tools in a loop."
+        },
+        "llm": {
+          "title": "On-device model",
+          "text": "WebLLM runs Qwen on the local GPU through WebGPU, in three tiers that step down when the GPU is small."
+        },
+        "tools": {
+          "title": "Route handlers",
+          "text": "Next.js routes under /api/agent/tools check the staff member and use the admin client. The agents never write to the database directly."
+        },
+        "pin": {
+          "title": "PIN confirmation",
+          "text": "Every stock change from chat needs the staff member's PIN before it is written."
+        },
+        "db": {
+          "title": "Supabase",
+          "text": "Postgres with row-level security per business, plus an audit log of agent actions."
+        },
+        "admin": {
+          "title": "Admin and POS modules",
+          "text": "The same app also has stock, POS, staff and report screens, built as modules with SWR tables."
+        },
+        "cron": {
+          "title": "Daily monitor",
+          "text": "Vercel Cron runs at 06:00. The monitoring agent is read-only: it writes suggestions and notifications, never stock."
+        }
+      },
+      "notulax": {
+        "ui": {
+          "title": "Streamlit page",
+          "text": "Uploads an audio file and shows the transcript and summary, with a download button."
+        },
+        "api": {
+          "title": "FastAPI endpoint",
+          "text": "One endpoint, transcribe and summarize, checks the file extension and runs the whole pipeline."
+        },
+        "audio": {
+          "title": "Audio prep",
+          "text": "Converted to mono at 16 kHz with pydub and cut into 29 second chunks."
+        },
+        "asr": {
+          "title": "Whisper large",
+          "text": "Transcribes each chunk, used zero-shot on Indonesian."
+        },
+        "nlp": {
+          "title": "Clean and summarize",
+          "text": "A regex pass removes repeated words, then IndoBART v2 writes the summary: 40 to 150 tokens, 4 beams."
+        },
+        "host": {
+          "title": "Hosting",
+          "text": "Ran on Google Colab and was exposed through ngrok."
+        }
+      }
+    }
+  }
+}
