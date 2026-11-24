@@ -11,12 +11,14 @@ interface Props {
   id: string;
   data: DiagramData;
   t: Dictionary["diagram"];
+  /** Widest horizontal layout allowed before it falls back to the vertical one. */
+  maxWide?: number;
 }
 
-export default async function Diagram({ id, data, t }: Props) {
+export default async function Diagram({ id, data, t, maxWide = MAX_WIDE }: Props) {
   const [right, v] = await Promise.all([layoutDiagram(id, data, "RIGHT"), layoutDiagram(id, data, "DOWN")]);
   // Wide layouts shrink their text in a narrow column, so they fall back to the vertical one.
-  const h = right.width <= MAX_WIDE ? right : v;
+  const h = right.width <= maxWide ? right : v;
   const label = (nodeId: string) => data.nodes.find((n) => n.id === nodeId)?.label ?? nodeId;
   const nodeText = Object.fromEntries(
     data.nodes.map((n) => [n.id, { label: n.label, detail: n.detail ? rich(n.detail) : undefined }]),

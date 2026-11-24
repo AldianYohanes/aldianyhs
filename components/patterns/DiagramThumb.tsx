@@ -11,7 +11,7 @@ interface Props {
 /** A still copy of a diagram, used as a project image. Decorative: the text next to it says the same. */
 export default async function DiagramThumb({ id, data, labels = false }: Props) {
   const wide = await layoutDiagram(`${id}-thumb`, data, "RIGHT");
-  // A layout wider than the column would shrink its labels, so labelled thumbnails fall back to the vertical one.
+  // A layout wider than the card would shrink its labels, so labelled thumbnails fall back to the vertical one.
   const l = labels && wide.width > 860 ? await layoutDiagram(`${id}-thumb`, data, "DOWN") : wide;
   return (
     <svg className="dg thumb" viewBox={`0 0 ${l.width} ${l.height}`} style={labels ? { width: l.width, maxWidth: "100%" } : undefined} aria-hidden="true" focusable="false">

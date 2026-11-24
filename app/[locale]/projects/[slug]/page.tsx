@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { getDictionary, getProject } from "@/content";
-import { projectFacts, revised, sheetNumber } from "@/content/shared";
+import { projectFacts } from "@/content/shared";
 import { hasLocale, locales, plain, rich } from "@/lib/i18n";
-import ButtonLink from "@/components/patterns/ButtonLink";
-import Scene from "@/components/scene/Scene";
+import ProjectArt from "@/components/art/ProjectArt";
+import DeviceFrame from "@/components/patterns/DeviceFrame";
 import Diagram from "@/components/patterns/Diagram";
-import TitleBlock from "@/components/patterns/TitleBlock";
+import TechChip from "@/components/patterns/TechChip";
+import Scene from "@/components/scene/Scene";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -30,6 +33,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
+const stateIcon = { active: "[~]", done: "[x]" } as const;
+
 export default async function ProjectPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
   if (!hasLocale(locale)) notFound();
@@ -38,42 +43,94 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const t = getDictionary(locale);
 
   return (
-    <article className="sheet">
-      <p className="crumb">
-        <ButtonLink id="back" href={`/${locale}#${p.sheet}`}>
-          {t.project.back}
-        </ButtonLink>
-      </p>
-      <span className="sheet-no m">{t.sheets[p.sheet]}</span>
-      <h1>{p.name}</h1>
-      <p className="statement-sm prose">{rich(p.tagline)}</p>
+    <article className="detail">
+      <Link className="back" href={`/${locale}#${p.sheet}`}>
+        <span aria-hidden="true">←</span> {t.project.back}
+      </Link>
+
+      <header className="d-head">
+        <p className="kicker">
+          {t.sheets[p.sheet]} <span aria-hidden="true">·</span> <span aria-hidden="true">{stateIcon[p.state]}</span> {t.state[p.state]}
+        </p>
+        <h1>{p.name}</h1>
+        <p className="d-tag">{rich(p.tagline)}</p>
+        <ul className="stats d-stats">
+          {p.stats.map((s) => (
+            <li key={s.value}>
+              <strong>{s.value}</strong>
+              <span>{rich(s.label)}</span>
+            </li>
+          ))}
+        </ul>
+        <ul className="chips" aria-label={plain(t.project.stack)}>
+          {p.stack.map((s) => (
+            <TechChip key={s} name={s} />
+          ))}
+        </ul>
+        <div className="d-links">
+          {p.github ? (
+            <a className="btn solid" href={p.github} target="_blank" rel="noopener noreferrer">
+              {plain(t.project.repositoryOpen)}
+              <span className="sr-only"> {t.a11y.external}</span>
+            </a>
+          ) : (
+            <p className="d-private">{t.project.repositoryPrivate}</p>
+          )}
+        </div>
+      </header>
+
+      <div className="d-visual">
+        <ViewTransition name={`art-${p.slug}`}>
+          {p.shots.length > 0 ? (
+            <div className="d-shots">
+              {p.shots.map((s, i) => (
+                <DeviceFrame key={s.src}>
+                  <Image src={s.src} width={s.w} height={s.h} alt={p.shotAlts[i]} sizes="(min-width: 58rem) 50vw, 100vw" priority={i === 0} />
+                </DeviceFrame>
+              ))}
+            </div>
+          ) : (
+            <div className="art-panel">
+              <ProjectArt slug={p.slug} t={t.art} />
+            </div>
+          )}
+        </ViewTransition>
+      </div>
+
+      <section className="d-sec" aria-labelledby="summary">
+        <h2 id="summary">{t.project.summary}</h2>
+        <p className="d-lede">{rich(p.summary)}</p>
+        <ul className="hl-grid">
+          {p.highlights.map((h, i) => (
+            <li key={i}>{rich(h)}</li>
+          ))}
+        </ul>
+        <dl className="d-meta">
+          <div>
+            <dt className="m">{t.project.role}</dt>
+            <dd>{rich(p.role)}</dd>
+          </div>
+          <div>
+            <dt className="m">{t.project.status}</dt>
+            <dd>{rich(p.status)}</dd>
+          </div>
+        </dl>
+      </section>
 
       <Scene slug={p.slug} t={t} />
 
-      <dl className="rows">
-        <dt className="m">{t.project.role}</dt>
-        <dd>{rich(p.role)}</dd>
-        <dt className="m">{t.project.status}</dt>
-        <dd>{rich(p.status)}</dd>
-        <dt className="m">{rich(t.project.stack)}</dt>
-        <dd className="mono">{p.stack.join(", ")}</dd>
-      </dl>
+      <section className="d-sec" aria-labelledby="architecture">
+        <h2 id="architecture">{t.project.architecture}</h2>
+        <Diagram id={`${p.slug}-arch`} data={p.architecture} t={t.diagram} maxWide={1000} />
+      </section>
 
-      <section aria-labelledby="shots">
-        <h2 id="shots">{t.project.screenshot}</h2>
-        {p.shots.length === 0 ? (
-          <p className="empty">{t.project.screenshotEmpty}</p>
-        ) : (
-          p.shots.map((s, i) => (
-            <figure className="shot" key={s.src}>
-              <Image src={s.src} width={s.w} height={s.h} alt={p.shotAlts[i]} sizes="(min-width: 58rem) 640px, 100vw" />
-            </figure>
-          ))
-        )}
+      <section className="d-sec" aria-labelledby="flow">
+        <h2 id="flow">{t.project.flow}</h2>
+        <Diagram id={`${p.slug}-flow`} data={p.flow} t={t.diagram} maxWide={1000} />
       </section>
 
       {p.brand.length > 0 && (
-        <section aria-labelledby="brand">
+        <section className="d-sec" aria-labelledby="brand">
           <h2 id="brand">{t.project.brand}</h2>
           <div className="brand-row">
             {p.brand.map((s, i) => (
@@ -85,77 +142,48 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
       )}
 
-      <section aria-labelledby="summary">
-        <h2 id="summary">{t.project.summary}</h2>
-        <p className="prose">{rich(p.summary)}</p>
-        <ul className="bullets prose">
-          {p.highlights.map((h, i) => (
-            <li key={i}>{rich(h)}</li>
+      <section className="d-sec" aria-labelledby="decisions">
+        <h2 id="decisions">{t.project.caseStudy}</h2>
+        <div className="story">
+          {p.story.map((s) => (
+            <div className="story-item" key={s.title}>
+              <h3>{rich(s.title)}</h3>
+              <div>
+                {s.paragraphs?.map((para, i) => (
+                  <p key={i} className="d-text">
+                    {rich(para)}
+                  </p>
+                ))}
+                {s.points && (
+                  <ul className="d-list">
+                    {s.points.map((pt, i) => (
+                      <li key={i}>{rich(pt)}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
           ))}
-        </ul>
+          <div className="story-item">
+            <h3>{t.project.lessons}</h3>
+            <ul className="d-list">
+              {p.lessons.map((l, i) => (
+                <li key={i}>{rich(l)}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="flow">
-        <h2 id="flow">{t.project.flow}</h2>
-        <Diagram id={`${p.slug}-flow`} data={p.flow} t={t.diagram} />
-      </section>
-
-      <section aria-labelledby="architecture">
-        <h2 id="architecture">{t.project.architecture}</h2>
-        <Diagram id={`${p.slug}-arch`} data={p.architecture} t={t.diagram} />
-      </section>
-
-      <section aria-labelledby="skills">
+      <section className="d-sec" aria-labelledby="skills">
         <h2 id="skills">{t.project.skills}</h2>
         {/* Skills are technical terms and stay in English. */}
-        <ul className="bullets" lang="en">
+        <ul className="pills" lang="en">
           {p.skills.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
       </section>
-
-      <section aria-labelledby="repo">
-        <h2 id="repo">{t.project.repository}</h2>
-        {p.github ? (
-          <p>
-            <ButtonLink id="repo-link" href={p.github} external externalHint={t.a11y.external}>
-              {rich(t.project.repositoryOpen)}
-            </ButtonLink>
-          </p>
-        ) : (
-          <p className="prose">{t.project.repositoryPrivate}</p>
-        )}
-      </section>
-
-      <section aria-labelledby="decisions">
-        <h2 id="decisions">{t.project.caseStudy}</h2>
-        {p.story.map((s) => (
-          <div key={s.title}>
-            <h3>{rich(s.title)}</h3>
-            {s.paragraphs?.map((para, i) => (
-              <p key={i} className="prose">
-                {rich(para)}
-              </p>
-            ))}
-            {s.points && (
-              <ul className="bullets prose">
-                {s.points.map((pt, i) => (
-                  <li key={i}>{rich(pt)}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))}
-        <h3>{t.project.lessons}</h3>
-        <ul className="bullets prose">
-          {p.lessons.map((l, i) => (
-            <li key={i}>{rich(l)}</li>
-          ))}
-        </ul>
-      </section>
-
-      <TitleBlock no={sheetNumber(p.sheet)} title={p.name} revised={revised} locale={locale} t={t.titleblock} />
     </article>
   );
 }

@@ -158,7 +158,7 @@
   },
   "scene": {
     "cover": "The drawing",
-    "bom": "Parts list",
+    "bom": "How it is built",
     "scroll": "Scroll to open the drawing",
     "layers": {
       "museup-os": {

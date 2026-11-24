@@ -79,7 +79,7 @@ export default function ProjectSheet({ sheet, locale, t, projects, first }: Prop
               <figcaption>
                 <span className="kicker">{t.project.architecture}</span>
               </figcaption>
-              <DiagramThumb id={`card-${p.slug}`} data={p.architecture} labels />
+              <DiagramThumb id={`card-${p.slug}`} data={p.architecture} />
             </figure>
           </article>
         );

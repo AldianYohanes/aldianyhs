@@ -2141,3 +2141,375 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* ===== Round 7: project page ===== */
+.detail {
+  padding: 6.5rem 0 4rem;
+}
+.detail .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: border-color var(--duration-fast), color var(--duration-fast);
+}
+.detail .back:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.d-head {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2.5rem 0 3.5rem;
+}
+.d-head .kicker {
+  margin: 0;
+}
+.d-head h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 1.4rem + 9vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.d-tag {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2.1rem);
+  line-height: 1.35;
+  max-width: 38ch;
+  margin: 0;
+}
+.d-stats {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  margin: 0.5rem 0 0;
+}
+.d-stats li {
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+.d-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+.d-private {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--color-ink-muted);
+}
+.d-visual {
+  margin: 0 0 2rem;
+  padding: clamp(1rem, 4vw, 3.5rem);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 65%),
+    var(--color-surface);
+  box-shadow: 0.75rem 0.75rem 0 var(--color-line);
+}
+.d-shots {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: center;
+}
+.d-shots .device {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+.d-visual .art-panel {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+/* Sections */
+.d-sec {
+  margin-top: 6rem;
+  scroll-margin-top: 5rem;
+}
+.d-sec > h2 {
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 2rem;
+}
+.d-lede {
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.8rem);
+  line-height: 1.5;
+  max-width: 58ch;
+  margin: 0 0 2.5rem;
+}
+.hl-grid {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.hl-grid li {
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0.5rem 1.25rem 1.25rem 0.5rem;
+  background: var(--color-surface);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+.d-meta {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin: 0;
+}
+.d-meta > div {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line-strong);
+}
+.d-meta dt {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+.d-meta dd {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* Layers */
+.layer-grid {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+.layer {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 1.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  transition: border-color var(--duration-fast), transform var(--duration-fast);
+}
+.layer:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+.layer-no {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--color-accent);
+}
+.layer h3 {
+  font-size: 1.7rem;
+  line-height: 1.15;
+  font-weight: 600;
+  margin: 0;
+}
+.layer p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+}
+.layer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+}
+.layer code {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Diagrams sit in their own panel */
+.d-sec .dgw {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  overflow-x: auto;
+}
+
+/* Case study */
+.story {
+  display: grid;
+}
+.story-item {
+  display: grid;
+  gap: 1rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--color-line-strong);
+}
+.story-item h3 {
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 600;
+  margin: 0;
+}
+.d-text {
+  font-size: 1.2rem;
+  line-height: 1.65;
+  max-width: 62ch;
+  margin: 0 0 1rem;
+}
+.d-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 62ch;
+}
+.d-list li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+.d-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.9rem;
+  height: 2px;
+  background: var(--color-accent);
+}
+@media (min-width: 58rem) {
+  .story-item {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pills li {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: 1.1rem;
+  background: var(--color-surface);
+}
+.detail .brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.d-sec .dg {
+  margin-inline: auto;
+}
+.detail .brand-row {
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+.detail .brand-row .halftone {
+  margin: 0;
+}
+.detail .brand-row .halftone img {
+  display: block;
+  width: auto;
+  height: clamp(16rem, 32vw, 30rem);
+  border-radius: 1rem;
+}
+.d-sec .dg-v {
+  width: 100% !important;
+  max-width: 46rem;
+}
+.d-sec .dg-h {
+  width: 100% !important;
+  max-width: 68rem;
+}
+
+/* Home cards: the architecture is a slim strip; the labelled version lives on the project page */
+.pcard-diagram {
+  padding-top: 1.25rem;
+  overflow: visible;
+}
+.pcard-diagram .thumb {
+  width: 100%;
+  height: auto;
+  max-height: 11rem;
+  margin: 0 auto;
+}
+.pcard-diagram figcaption {
+  margin-bottom: 0.75rem;
+}
+
+/* Stat values can be words ("Module Federation"): wrap at spaces only */
+.stats li {
+  grid-template-columns: minmax(8.5rem, 14rem) 1fr;
+}
+.stats strong {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  font-size: clamp(1.7rem, 1.1rem + 1.5vw, 2.6rem);
+  line-height: 1.05;
+}
+.d-stats li {
+  grid-template-columns: 1fr;
+}
+
+/* Chips: bigger and rounder, to sit next to the big headings */
+.chip {
+  min-height: 2.6rem;
+  padding: 0 0.9rem;
+  gap: 0.55rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+}
+.chip svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.skill-group h3 {
+  font-size: 1.7rem;
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+/* Experience cards need no ruler lines around them */
+.job-list .rule,
+.sheet .rule-double,
+.sheet .rule-dash,
+#experience .rule {
+  display: none;
+}
+#experience .education {
+  font-size: 1.8rem;
+  margin: 3rem 0 1.5rem;
+}
