@@ -144,13 +144,13 @@
       "n3": "transaksi: butuh PIN"
     },
     "healthyone": {
-      "alt": "Satu aplikasi shell terhubung ke empat repositori front end. Yang pertama sudah terpasang; tiga lainnya direncanakan.",
+      "alt": "Rak modul. Sebuah rangka dengan batang pemuat dan backplane menampung empat slot. Satu modul tinggi terpasang dan menyala, front end yang sudah terverifikasi; tiga slot lain berisi pelat penutup, yang masih direncanakan.",
       "n1": "aplikasi shell",
       "n2": "remote terverifikasi",
       "n3": "remote rencana"
     },
     "notulax": {
-      "alt": "Gelombang suara dipotong-potong, lalu baris transkrip, lalu tiga poin ringkasan.",
+      "alt": "Meja pita. Sebuah reel mengalirkan audio ke pemotong, potongan 29 detik berjalan di ban masuk ke drum, dan tiga kartu ringkasan keluar dari salurannya.",
       "n1": "potongan 29 detik",
       "n2": "transkrip",
       "n3": "ringkasan"

@@ -144,13 +144,13 @@
       "n3": "transaction: needs a PIN"
     },
     "healthyone": {
-      "alt": "One shell app connected to four front-end repositories. The first is plugged in; the other three are planned.",
+      "alt": "A card cage. A frame with a loader bar and a backplane holds four slots. One tall module is seated and lit, the verified front end; the other three slots hold blanking plates, the planned ones.",
       "n1": "shell app",
       "n2": "verified remote",
       "n3": "planned remotes"
     },
     "notulax": {
-      "alt": "A sound wave cut into chunks, then transcript lines, then three summary points.",
+      "alt": "A tape bench. A reel feeds audio to a guillotine, the cut pieces of 29 seconds ride a belt into a drum, and three summary cards come out of its chute.",
       "n1": "29 s chunks",
       "n2": "transcript",
       "n3": "summary"

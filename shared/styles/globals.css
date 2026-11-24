@@ -2645,3 +2645,17 @@ summary {
 .chip:hover {
   border-color: var(--color-accent);
 }
+
+/* Isometric project drawings: one file per theme */
+.iso-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.iso-art-light,
+:root[data-theme="light"] .iso-art-dark {
+  display: none;
+}
+:root[data-theme="light"] .iso-art-light {
+  display: block;
+}
