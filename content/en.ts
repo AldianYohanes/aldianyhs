@@ -239,7 +239,7 @@ export const en: LocaleContent = {
           }
         ]
       },
-      shotAlts: [],
+      shotAlts: ["The MuseUp OS back-office catalog: twelve drinks in two categories, each active with two sizes."],
       brandAlts: ["A hand holding an Alleyway Muse cup of cream-colored drink", "Poster announcing the Alleyway Muse booth at Campus Connect, September 2026"],
     },
     {

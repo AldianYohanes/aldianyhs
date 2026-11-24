@@ -238,7 +238,7 @@ export const id: LocaleContent = {
           }
         ]
       },
-      shotAlts: [],
+      shotAlts: ["Katalog back-office MuseUp OS: dua belas minuman dalam dua kategori, semuanya aktif dengan dua ukuran."],
       brandAlts: ["Tangan memegang gelas Alleyway Muse berisi minuman krem", "Poster booth Alleyway Muse di Campus Connect, September 2026"],
     },
     {

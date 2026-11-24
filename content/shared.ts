@@ -43,7 +43,8 @@ export const projectFacts: ProjectFacts[] = [
       { src: "/images/design/cup-closeup.webp", w: 1100, h: 1467 },
       { src: "/images/design/poster-campus-connect.webp", w: 1080, h: 1920 },
     ],
-    shots: [],
+    // Local build with the real menu and prices; no customer, staff or sales data.
+    shots: [{ src: "/images/museup-os/catalog.jpg", w: 775, h: 625 }],
   },
   {
     slug: "museup-v1",
