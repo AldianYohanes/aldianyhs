@@ -291,5 +291,25 @@
         }
       }
     }
+  },
+  "interact": {
+    "filterBy": "Filter",
+    "projectsUse": "projects",
+    "clear": "Clear",
+    "copied": "Copied",
+    "open": "open",
+    "drag": "drag",
+    "palette": {
+      "hint": "Jump",
+      "placeholder": "Jump to a sheet, project or action",
+      "empty": "Nothing matches",
+      "sheets": "Sheets",
+      "projects": "Projects",
+      "actions": "Actions",
+      "theme": "Switch theme",
+      "language": "Switch language",
+      "email": "Copy email",
+      "github": "Open GitHub"
+    }
   }
 }

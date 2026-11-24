@@ -291,5 +291,25 @@
         }
       }
     }
+  },
+  "interact": {
+    "filterBy": "Filter",
+    "projectsUse": "proyek",
+    "clear": "Hapus",
+    "copied": "Tersalin",
+    "open": "buka",
+    "drag": "geser",
+    "palette": {
+      "hint": "Loncat",
+      "placeholder": "Loncat ke lembar, proyek, atau aksi",
+      "empty": "Tidak ada yang cocok",
+      "sheets": "Lembar",
+      "projects": "Proyek",
+      "actions": "Aksi",
+      "theme": "Ganti tema",
+      "language": "Ganti bahasa",
+      "email": "Salin email",
+      "github": "Buka GitHub"
+    }
   }
 }

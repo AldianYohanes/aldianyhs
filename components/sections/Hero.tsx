@@ -1,11 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
-import { type CSSProperties } from "react";
 import type { Dictionary, Project } from "@/content";
 import { person } from "@/content/shared";
 import { stageOf } from "@/content/stage";
 import { rich, type Locale } from "@/lib/i18n";
 import Annotation from "../patterns/Annotation";
+import DeskPlates from "../patterns/DeskPlates";
 import SheetFrame from "../patterns/SheetFrame";
 import SketchUnderline from "../patterns/SketchUnderline";
 
@@ -30,14 +29,19 @@ export default function Hero({ locale, t, desk }: { locale: Locale; t: Dictionar
               </Link>
             </div>
           </div>
-          <div className="desk">
-            {desk.map((p, i) => (
-              <Link key={p.slug} href={`/${locale}/projects/${p.slug}`} className="desk-plate" style={{ "--i": i, "--stage": stageOf(p.slug) } as CSSProperties}>
-                <Image src={p.shots[0].src} width={p.shots[0].w} height={p.shots[0].h} alt="" sizes="(min-width: 58rem) 28rem, 70vw" priority={i === 0} />
-                <span className="desk-cap">{p.name}</span>
-              </Link>
-            ))}
-          </div>
+          <DeskPlates
+            drag={t.interact.drag}
+            items={desk.map((p) => ({
+              slug: p.slug,
+              name: p.name,
+              href: `/${locale}/projects/${p.slug}`,
+              src: p.shots[0].src,
+              w: p.shots[0].w,
+              h: p.shots[0].h,
+              stage: stageOf(p.slug),
+              tech: p.stack.join("|"),
+            }))}
+          />
         </div>
         <Annotation id="hero-note">{t.hero.note}</Annotation>
       </div>

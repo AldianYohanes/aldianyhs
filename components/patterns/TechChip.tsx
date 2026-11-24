@@ -56,6 +56,7 @@ export default function TechChip({ name }: { name: string }) {
   const logo = logos[name];
   return (
     <li className="chip">
+      <button type="button" className="chip-btn" data-name={name} aria-pressed="false">
       <span className="ico" aria-hidden="true">
         {logo ? (
           <svg className="logo" viewBox="0 0 24 24" fill="currentColor" focusable="false">
@@ -66,6 +67,7 @@ export default function TechChip({ name }: { name: string }) {
         )}
       </span>
       {name}
+      </button>
     </li>
   );
 }

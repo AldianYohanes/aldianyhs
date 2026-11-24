@@ -32,7 +32,7 @@ export default function ProjectSheet({ sheet, locale, t, projects }: Props) {
       {list.map((p, i) => {
         const shot = p.shots[0];
         return (
-          <article key={p.slug} className={`pcard ${i % 2 ? "flip" : ""}`}>
+          <article key={p.slug} className={`pcard ${i % 2 ? "flip" : ""}`} data-tech={p.stack.join("|")}>
             <div className="pcard-main">
               <p className="state">
                 <span className="ico" aria-hidden="true">
@@ -73,7 +73,7 @@ export default function ProjectSheet({ sheet, locale, t, projects }: Props) {
             </div>
             <div className="pcard-visual">
               <ViewTransition name={`art-${p.slug}`}>
-                <div className="stage" style={{ "--stage": stageOf(p.slug) } as CSSProperties}>
+                <Link className="stage" href={`/${locale}/projects/${p.slug}`} aria-label={p.name} tabIndex={-1} data-cursor={t.interact.open} style={{ "--stage": stageOf(p.slug) } as CSSProperties}>
                   {shot ? (
                     <DeviceFrame>
                       <Image src={shot.src} width={shot.w} height={shot.h} alt={p.shotAlts[0]} sizes="(min-width: 58rem) 55vw, 100vw" />
@@ -83,7 +83,7 @@ export default function ProjectSheet({ sheet, locale, t, projects }: Props) {
                       <ProjectArt slug={p.slug} t={t.art} />
                     </div>
                   )}
-                </div>
+                </Link>
               </ViewTransition>
             </div>
           </article>

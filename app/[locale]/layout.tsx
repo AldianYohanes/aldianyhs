@@ -3,11 +3,13 @@ import { Caveat, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import "../../shared/styles/globals.css";
-import { getDictionary } from "@/content";
+import { getDictionary, getProjects } from "@/content";
 import { person, sheetNumber, sheetOrder } from "@/content/shared";
-import { hasLocale, locales, plain } from "@/lib/i18n";
+import { hasLocale, locales, otherLocale, plain } from "@/lib/i18n";
 import AsciiFieldLoader from "@/components/patterns/AsciiFieldLoader";
+import CommandPalette, { type PaletteItem } from "@/components/patterns/CommandPalette";
 import Controls from "@/components/patterns/Controls";
+import Interactions from "@/components/patterns/Interactions";
 import SheetNav from "@/components/patterns/SheetNav";
 
 const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--f-serif", display: "swap" });
@@ -62,6 +64,15 @@ export default async function RootLayout({
   if (!hasLocale(locale)) notFound();
   const t = getDictionary(locale);
   const items = sheetOrder.map((key) => ({ key, no: sheetNumber(key), label: t.sheets[key] }));
+  const p = t.interact.palette;
+  const jump: PaletteItem[] = [
+    ...sheetOrder.map((key) => ({ id: `s-${key}`, group: p.sheets, label: `${sheetNumber(key)}  ${t.sheets[key]}`, href: `/${locale}#${key}` })),
+    ...getProjects(locale).map((x) => ({ id: `p-${x.slug}`, group: p.projects, label: x.name, href: `/${locale}/projects/${x.slug}` })),
+    { id: "a-theme", group: p.actions, label: p.theme, run: "theme" as const },
+    { id: "a-lang", group: p.actions, label: p.language, run: "language" as const },
+    { id: "a-mail", group: p.actions, label: p.email, run: "email" as const },
+    { id: "a-gh", group: p.actions, label: p.github, href: person.github },
+  ];
 
   return (
     <html lang={locale} className={`${serif.variable} ${hand.variable} ${mono.variable}`} suppressHydrationWarning>
@@ -75,6 +86,8 @@ export default async function RootLayout({
         <AsciiFieldLoader />
         <SheetNav locale={locale} items={items} labels={{ nav: t.nav.label, menu: t.nav.menu, menuLabel: t.nav.menuLabel, home: person.name }} />
         <Controls locale={locale} labels={t.controls} />
+        <CommandPalette locale={locale} other={otherLocale(locale)} email={person.email} items={jump} labels={{ hint: p.hint, placeholder: p.placeholder, empty: p.empty }} />
+        <Interactions locale={locale} labels={{ filterBy: t.interact.filterBy, projectsUse: t.interact.projectsUse, clear: t.interact.clear, copied: t.interact.copied }} />
         <main id="main" className="page">
           <div className="col">{children}</div>
         </main>

@@ -2393,3 +2393,349 @@ h3 {
   min-height: 0;
   padding-bottom: var(--spacing-y-2);
 }
+
+/* ===== Round 8: interaction ===== */
+
+/* Chips are real buttons now: the li keeps the box, the button fills it */
+.chip {
+  padding: 0;
+}
+.chip-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-x-1);
+  min-height: inherit;
+  padding: 0 var(--spacing-x-1);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+.chip:focus-within {
+  outline: var(--stroke-strong) solid var(--color-accent);
+  outline-offset: 2px;
+}
+.chip-btn[data-on="true"] {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Sections arrive as they scroll in. Only animated while pending or arriving, so hover transforms stay free. */
+[data-reveal="pending"] {
+  opacity: 0;
+}
+[data-reveal="in"] {
+  animation: arrive 0.75s var(--ease-out) calc(var(--ri, 0) * 70ms) backwards;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem);
+  }
+}
+
+/* Heading rules draw themselves */
+.projects-head h2,
+.d-sec > h2 {
+  position: relative;
+  border-bottom: 0;
+}
+.projects-head h2::after,
+.d-sec > h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  border-block: 1px solid var(--color-line-strong);
+  transform-origin: left center;
+}
+[data-reveal="pending"]::after {
+  transform: scaleX(0);
+}
+[data-reveal="in"]::after {
+  animation: draw 0.9s var(--ease-out) 0.2s backwards;
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Reading progress */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  pointer-events: none;
+  background: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}
+
+/* The follower ring */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 65;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+.cursor[data-on] {
+  opacity: 1;
+}
+.cursor::before {
+  content: "";
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+  left: -1rem;
+  top: -1rem;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 50%;
+  transition:
+    width 0.25s var(--ease-out),
+    height 0.25s var(--ease-out),
+    left 0.25s var(--ease-out),
+    top 0.25s var(--ease-out),
+    background 0.25s var(--ease-out);
+}
+.cursor[data-state="link"]::before {
+  width: 3.4rem;
+  height: 3.4rem;
+  left: -1.7rem;
+  top: -1.7rem;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+.cursor span {
+  position: absolute;
+  left: 1.5rem;
+  top: 1.2rem;
+  padding: 0.05rem 0.4rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.cursor span:empty {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
+
+/* Tilt: plates lean toward the pointer */
+.pcard .stage,
+.d-visual {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.3s var(--ease-out);
+  transform-style: preserve-3d;
+}
+.pcard:hover .stage {
+  transform: perspective(1000px) translate(-0.35rem, -0.35rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.stage {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Desk plates can be dragged */
+.desk-plate {
+  translate: var(--dx, 0px) var(--dy, 0px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.desk-plate[data-drag] {
+  cursor: grabbing;
+  transition: box-shadow 0.2s var(--ease-out);
+  box-shadow: 0.9rem 0.9rem 0 var(--color-line-strong);
+}
+
+/* Filter by tool */
+[data-match="no"] {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+[data-match="yes"] {
+  filter: none;
+}
+.pcard[data-match="yes"] {
+  border-color: var(--color-accent);
+  box-shadow: 0.6rem 0.6rem 0 color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
+}
+.pcard,
+.desk-plate {
+  transition:
+    opacity 0.35s var(--ease-out),
+    filter 0.35s var(--ease-out),
+    box-shadow 0.4s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+.filter-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  translate: -50% 0;
+  z-index: 66;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-x-3);
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 0.35rem 0.35rem 0 var(--color-line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-cell);
+  animation: arrive 0.4s var(--ease-out) backwards;
+}
+.filter-bar[hidden] {
+  display: none;
+}
+.filter-count {
+  color: var(--color-accent);
+}
+.filter-bar button {
+  all: unset;
+  cursor: pointer;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--color-line-strong);
+}
+.filter-bar button:hover,
+.filter-bar button:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Command palette */
+.pal-hint {
+  all: unset;
+  position: fixed;
+  right: var(--spacing-x-2);
+  bottom: 1rem;
+  z-index: 50;
+  cursor: pointer;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-cell);
+  color: var(--color-ink-muted);
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.pal-hint:hover,
+.pal-hint:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+.pal-hint kbd {
+  font: inherit;
+  padding: 0 0.35rem;
+  border: 1px solid var(--color-line-strong);
+  margin-right: 0.3rem;
+}
+.pal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding-top: 14vh;
+  background: color-mix(in srgb, var(--color-paper) 70%, transparent);
+  backdrop-filter: blur(3px);
+  animation: arrive 0.2s var(--ease-out) backwards;
+}
+.pal-box {
+  width: min(38rem, 92vw);
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 0.6rem 0.6rem 0 var(--color-line-strong);
+}
+.pal-input {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--color-line-strong);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--color-ink);
+}
+.pal-input::placeholder {
+  color: var(--color-ink-muted);
+}
+.pal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem 0 0.5rem;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.pal-group {
+  margin: 0.5rem 1.1rem 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+}
+.pal-item {
+  padding: 0.45rem 1.1rem;
+  border-left: 3px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.pal-item[aria-selected="true"] {
+  border-left-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+.pal-empty {
+  padding: 0.8rem 1.1rem;
+  font-family: var(--font-mono);
+  color: var(--color-ink-muted);
+}
+
+/* Experience and contact answer the pointer */
+.job {
+  cursor: pointer;
+  transition: background 0.3s var(--ease-out);
+}
+.job:hover {
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+.job details {
+  cursor: default;
+}
+.contact-list a[data-copied="true"] {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal]::after {
+    animation: none;
+  }
+  .pcard .stage,
+  .d-visual,
+  .desk-plate {
+    transition: none;
+  }
+}
