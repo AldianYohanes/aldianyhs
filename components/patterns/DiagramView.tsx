@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { Layout } from "@/lib/diagram-layout";
 
 export interface DiagramStrings {
@@ -144,6 +144,17 @@ export default function DiagramView({ id, caption, h, v, strings, nodeText }: Pr
   const active = hover ?? pinned;
   const shown = active ? nodeText[active] : null;
   const set = { hover: setHover, pin: (nodeId: string) => setPinned((p) => (p === nodeId ? null : nodeId)) };
+
+  // The layer cards beside the diagram light up the node they describe while they are in view.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ diagram: string; node: string | null }>).detail;
+      if (d.diagram !== id) return;
+      setHover(d.node && nodeText[d.node] ? d.node : null);
+    };
+    addEventListener("diagram:focus", on);
+    return () => removeEventListener("diagram:focus", on);
+  }, [id, nodeText]);
 
   return (
     <>

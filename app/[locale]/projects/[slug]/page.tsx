@@ -109,6 +109,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </ViewTransition>
       </div>
 
+      <nav className="d-toc" aria-label={t.project.index}>
+        <a href="#summary">{t.project.summary}</a>
+        <a href="#layers">{t.scene.bom}</a>
+        <a href="#flow">{t.project.flow}</a>
+        <a href="#decisions">{t.project.caseStudy}</a>
+        <a href="#skills">{t.project.skills}</a>
+      </nav>
+
       <section className="d-sec" aria-labelledby="summary">
         <h2 id="summary">{t.project.summary}</h2>
         <p className="d-lede">{rich(p.summary)}</p>
@@ -129,11 +137,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </dl>
       </section>
 
-      <Scene slug={p.slug} t={t} />
-
-      <section className="d-sec" aria-labelledby="architecture">
-        <h2 id="architecture">{t.project.architecture}</h2>
-        <Diagram id={`${p.slug}-arch`} data={p.architecture} t={t.diagram} maxWide={1000} />
+      <section className="d-sec" aria-labelledby="layers">
+        <h2 id="layers">{t.scene.bom}</h2>
+        <div className="build">
+          <div className="build-diagram">
+            <Diagram id={`${p.slug}-arch`} data={p.architecture} t={t.diagram} maxWide={1000} />
+          </div>
+          <Scene slug={p.slug} t={t} />
+        </div>
       </section>
 
       <section className="d-sec" aria-labelledby="flow">
@@ -157,9 +168,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <section className="d-sec" aria-labelledby="decisions">
         <h2 id="decisions">{t.project.caseStudy}</h2>
         <div className="story">
-          {p.story.map((s) => (
-            <div className="story-item" key={s.title}>
-              <h3>{rich(s.title)}</h3>
+          {p.story.map((s, n) => (
+            <details className="story-item" key={s.title} open={n === 0}>
+              <summary>
+                <h3>{rich(s.title)}</h3>
+              </summary>
               <div>
                 {s.paragraphs?.map((para, i) => (
                   <p key={i} className="d-text">
@@ -174,16 +187,20 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   </ul>
                 )}
               </div>
-            </div>
+            </details>
           ))}
-          <div className="story-item">
-            <h3>{t.project.lessons}</h3>
-            <ul className="d-list">
-              {p.lessons.map((l, i) => (
-                <li key={i}>{rich(l)}</li>
-              ))}
-            </ul>
-          </div>
+          <details className="story-item">
+            <summary>
+              <h3>{t.project.lessons}</h3>
+            </summary>
+            <div>
+              <ul className="d-list">
+                {p.lessons.map((l, i) => (
+                  <li key={i}>{rich(l)}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
         </div>
       </section>
 

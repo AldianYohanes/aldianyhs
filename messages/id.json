@@ -78,7 +78,8 @@
     "caseStudy": "Studi kasus",
     "brand": "Bisnis di baliknya",
     "problem": "Masalah",
-    "built": "Dibangun"
+    "built": "Dibangun",
+    "index": "Di halaman ini"
   },
   "diagram": {
     "hint": "Arahkan kursor atau fokus ke sebuah simpul untuk menelusuri sambungannya. Tekan simpul untuk menyematkan keterangannya. Tombol panah berpindah antar simpul.",

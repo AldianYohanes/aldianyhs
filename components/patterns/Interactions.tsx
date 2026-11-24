@@ -298,6 +298,62 @@ export default function Interactions({ locale, labels }: { locale: string; label
       cleanups.push(() => document.removeEventListener("click", onClick));
     }
 
+    // Project page: the layer in the middle of the screen lights its node in the diagram; the index bar follows the section.
+    {
+      const layers = document.querySelectorAll<HTMLElement>(".layer[data-node]");
+      if (layers.length) {
+        const send = (el: HTMLElement | null) => {
+          layers.forEach((l) => (l.dataset.active = l === el ? "true" : "false"));
+          const diagram = (el ?? layers[0]).dataset.diagram;
+          dispatchEvent(new CustomEvent("diagram:focus", { detail: { diagram, node: el?.dataset.node ?? null } }));
+        };
+        let current: HTMLElement | null = null;
+        const lio = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              const el = e.target as HTMLElement;
+              if (e.isIntersecting) {
+                current = el;
+                send(el);
+              } else if (current === el) {
+                current = null;
+                send(null);
+              }
+            }
+          },
+          { rootMargin: "-42% 0px -42% 0px" },
+        );
+        layers.forEach((l) => lio.observe(l));
+        const over = (e: PointerEvent) => {
+          const el = (e.target as Element).closest<HTMLElement>(".layer[data-node]");
+          if (el) send(el);
+        };
+        document.addEventListener("pointerover", over);
+        cleanups.push(() => {
+          lio.disconnect();
+          document.removeEventListener("pointerover", over);
+        });
+      }
+      const links = [...document.querySelectorAll<HTMLAnchorElement>(".d-toc a")];
+      if (links.length) {
+        const targets = links.map((a) => document.querySelector<HTMLElement>(a.getAttribute("href") ?? "")).filter((x): x is HTMLElement => !!x);
+        const tio = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              links.forEach((a) => {
+                if (a.getAttribute("href") === `#${(e.target as HTMLElement).id}`) a.setAttribute("aria-current", "true");
+                else a.removeAttribute("aria-current");
+              });
+            }
+          },
+          { rootMargin: "-25% 0px -65% 0px" },
+        );
+        targets.forEach((t) => tio.observe(t));
+        cleanups.push(() => tio.disconnect());
+      }
+    }
+
     return () => cleanups.forEach((fn) => fn());
   }, [pathname, locale, labels]);
 

@@ -11,11 +11,9 @@ export default function Scene({ slug, t }: { slug: string; t: Dictionary }) {
   if (!layers || !texts) return null;
 
   return (
-    <section className="d-sec" aria-labelledby="layers">
-      <h2 id="layers">{t.scene.bom}</h2>
       <ol className="layer-grid">
         {layers.map((l, i) => (
-          <li key={l.id} className="layer">
+          <li key={l.id} className="layer" data-node={l.node} data-diagram={`${slug}-arch`}>
             <span className="layer-no" aria-hidden="true">
               {String(i + 1).padStart(2, "0")}
             </span>
@@ -31,6 +29,5 @@ export default function Scene({ slug, t }: { slug: string; t: Dictionary }) {
           </li>
         ))}
       </ol>
-    </section>
   );
 }

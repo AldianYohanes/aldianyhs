@@ -5,17 +5,19 @@
 export interface SceneLayer {
   id: string;
   items: string[];
+  /** The node of the architecture diagram this layer lights up while it is in view. */
+  node?: string;
 }
 
 export const sceneLayers: Record<string, SceneLayer[]> = {
   "museup-os": [
-    { id: "screens", items: ["modules/pos/*-screens.tsx", "ActionForm"] },
+    { id: "screens", node: "screens", items: ["modules/pos/*-screens.tsx", "ActionForm"] },
     {
-      id: "action",
+      id: "action", node: "action",
       items: ["runCommand()", "idempotencyOf()", "requireStaff()"],
     },
     {
-      id: "kernel",
+      id: "kernel", node: "kernel",
       items: [
         "kernel/command.ts",
         "can()",
@@ -25,7 +27,7 @@ export const sceneLayers: Record<string, SceneLayer[]> = {
       ],
     },
     {
-      id: "domain",
+      id: "domain", node: "domain",
       items: [
         "sales",
         "inventory",
@@ -36,11 +38,11 @@ export const sceneLayers: Record<string, SceneLayer[]> = {
       ],
     },
     {
-      id: "db",
+      id: "db", node: "db",
       items: ["getDb()", "Drizzle", "packages/db", "schema/sales.ts"],
     },
     {
-      id: "offline",
+      id: "offline", node: "offline",
       items: [
         "posDb (Dexie)",
         "outbox.ts",
@@ -49,14 +51,14 @@ export const sceneLayers: Record<string, SceneLayer[]> = {
       ],
     },
     {
-      id: "pay",
+      id: "pay", node: "pay",
       items: ["/pos/api/payments/qris", "webhooks/midtrans", "qris.ts"],
     },
   ],
   "museup-v1": [
-    { id: "route", items: ["src/app", "layout.tsx", "middleware.ts"] },
+    { id: "route", node: "route", items: ["src/app", "layout.tsx", "middleware.ts"] },
     {
-      id: "module",
+      id: "module", node: "comp",
       items: [
         "Components",
         "Services/useFeatureData",
@@ -65,19 +67,19 @@ export const sceneLayers: Record<string, SceneLayer[]> = {
       ],
     },
     {
-      id: "data",
+      id: "data", node: "sbc",
       items: ["Supabase client (RLS)", "API route", "admin client", "Zustand"],
     },
-    { id: "wa", items: ["whatsapp-service", "Realtime", "whatsapp-web.js"] },
+    { id: "wa", node: "wa", items: ["whatsapp-service", "Realtime", "whatsapp-web.js"] },
     { id: "proto", items: ["Flutter", "Express", "Postgres"] },
   ],
   healthyone: [
     {
-      id: "shell",
+      id: "shell", node: "shell",
       items: ["Next.js shell", "registry", "shared singletons"],
     },
     {
-      id: "remotes",
+      id: "remotes", node: "bu",
       items: [
         "front end 1",
         "front end 2",
@@ -86,12 +88,12 @@ export const sceneLayers: Record<string, SceneLayer[]> = {
         "Rsbuild remote",
       ],
     },
-    { id: "flutter", items: ["login", "navigation", "iframe", "postMessage"] },
-    { id: "api", items: ["REST", "token header"] },
+    { id: "flutter", node: "flutter", items: ["login", "navigation", "iframe", "postMessage"] },
+    { id: "api", node: "api", items: ["REST", "token header"] },
   ],
   stokgent: [
     {
-      id: "browser",
+      id: "browser", node: "chat",
       items: [
         "ChatWindow",
         "runAgentTurnInner",
@@ -102,15 +104,15 @@ export const sceneLayers: Record<string, SceneLayer[]> = {
       ],
     },
     {
-      id: "llm",
+      id: "llm", node: "llm",
       items: ["webllm-engine", "WebGPU", "Saga", "Ballad", "Tanka"],
     },
     {
-      id: "tools",
+      id: "tools", node: "api",
       items: ["/api/agent/tools/*", "requireStaffRow()", "createAdminClient"],
     },
-    { id: "pin", items: ["PIN confirmation", "agent audit log"] },
-    { id: "db", items: ["Supabase Postgres", "RLS", "audit log"] },
+    { id: "pin", node: "pin", items: ["PIN confirmation", "agent audit log"] },
+    { id: "db", node: "db", items: ["Supabase Postgres", "RLS", "audit log"] },
     {
       id: "admin",
       items: [
@@ -122,17 +124,17 @@ export const sceneLayers: Record<string, SceneLayer[]> = {
         "SWR",
       ],
     },
-    { id: "cron", items: ["/api/cron/monitor", "06:00", "monitoring agent"] },
+    { id: "cron", node: "cron", items: ["/api/cron/monitor", "06:00", "monitoring agent"] },
   ],
   notulax: [
-    { id: "ui", items: ["Streamlit", "upload", "download .txt"] },
-    { id: "api", items: ["FastAPI", "/transcribe_and_summarize/"] },
-    { id: "audio", items: ["pydub", "mono 16 kHz", "29 s chunks"] },
-    { id: "asr", items: ["Whisper large", "zero-shot"] },
+    { id: "ui", node: "ui", items: ["Streamlit", "upload", "download .txt"] },
+    { id: "api", node: "api", items: ["FastAPI", "/transcribe_and_summarize/"] },
+    { id: "audio", node: "audio", items: ["pydub", "mono 16 kHz", "29 s chunks"] },
+    { id: "asr", node: "asr", items: ["Whisper large", "zero-shot"] },
     {
-      id: "nlp",
+      id: "nlp", node: "sum",
       items: ["clean_transcription", "IndoNLGTokenizer", "IndoBART v2"],
     },
-    { id: "host", items: ["Google Colab", "pyngrok"] },
+    { id: "host", node: "colab", items: ["Google Colab", "pyngrok"] },
   ],
 };

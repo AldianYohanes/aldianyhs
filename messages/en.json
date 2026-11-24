@@ -78,7 +78,8 @@
     "caseStudy": "Case study",
     "brand": "The business behind it",
     "problem": "Problem",
-    "built": "Built"
+    "built": "Built",
+    "index": "On this page"
   },
   "diagram": {
     "hint": "Hover or focus a node to trace its links. Press a node to pin its details. Arrow keys move between nodes.",
