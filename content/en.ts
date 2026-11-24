@@ -11,6 +11,8 @@ export const en: LocaleContent = {
       slug: "museup-os",
       name: "MuseUp OS",
       tagline: "Operations system for a multi-branch beverage business.",
+      problem: "The first web app had messy product data and bugs in reports and payroll.",
+      built: "A small ERP for several branches: offline sales, cash sessions, stock by lot, finance and staff.",
       stats: [
         {
           "value": "25",
@@ -246,6 +248,8 @@ export const en: LocaleContent = {
       slug: "museup-v1",
       name: "MuseUp v1",
       tagline: "Membership, orders and crew management for Alleyway Muse.",
+      problem: "Alleyway Muse needed one place for orders, stock, payroll and KPIs.",
+      built: "A Next.js web app for all of that, plus an early Flutter app for membership.",
       stats: [
         {
           "value": "3",
@@ -453,6 +457,8 @@ export const en: LocaleContent = {
       slug: "healthyone",
       name: "HealthyOne",
       tagline: "Clinic information system and e-pharmacy, from my internship.",
+      problem: "One clinic product was split across several front-end repositories.",
+      built: "A pilot where a single shell app loads pages from the other repositories at runtime.",
       stats: [
         {
           "value": "Multi‑repo",
@@ -644,6 +650,8 @@ export const en: LocaleContent = {
       slug: "stokgent",
       name: "Stokgent",
       tagline: "Multi-agent assistant for spare-parts management that runs in the browser.",
+      problem: "Running a spare-parts shop's stock safely through a chat.",
+      built: "A router hands each request to a specialist agent, the model runs in the browser, and every stock change needs a PIN.",
       stats: [
         {
           "value": "2",
@@ -922,6 +930,8 @@ export const en: LocaleContent = {
       slug: "notulax",
       name: "NotulaX",
       tagline: "Turns meeting audio into structured notes in Indonesian.",
+      problem: "A meeting recording has to become notes.",
+      built: "Upload a recording and get the transcript and a summary of the key points.",
       stats: [
         {
           "value": "29 s",

@@ -2913,3 +2913,163 @@ summary {
   mask-image: linear-gradient(to top, #000 8%, transparent 88%);
   opacity: 0.9;
 }
+
+/* ===== Round 11: problem and built, polish for hero, detail and the lower sheets ===== */
+.pb {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  max-width: 44rem;
+}
+.pb > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+.pb dt {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.pb dd {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.pcard .pb {
+  max-width: none;
+}
+
+/* Hero: the role label is a pill, the buttons carry a direction */
+.hero .role {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+.hero .btn.solid::after {
+  content: "↓";
+  margin-left: 0.7rem;
+  transition: transform 0.3s var(--ease-out);
+}
+.hero .btn:not(.solid)::after {
+  content: "↗";
+  margin-left: 0.7rem;
+  transition: transform 0.3s var(--ease-out);
+}
+.hero .btn:hover::after {
+  transform: translate(2px, 2px);
+}
+
+/* Skills: bigger group cards with a tinted head */
+.skill-group {
+  padding: 1.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 1.5rem;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--color-accent) 9%, var(--color-surface)), var(--color-surface) 60%);
+}
+.skill-group h3 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  border-bottom: 0;
+  margin-bottom: 1rem;
+}
+
+/* Certifications: date as a pill, lift on hover */
+.cert {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.cert:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}
+.cert time {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent);
+  font-size: 0.95rem;
+}
+.cert strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Experience: a real logo plate, the period as a pill */
+.job .plate,
+.job .plate img {
+  border-radius: 1rem;
+}
+.job .plate {
+  background: #f4f3ef;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.job .plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.25rem;
+}
+.job .period {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+.job h3 {
+  font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem);
+}
+
+/* Contact: the email is the main action */
+.contact-intro {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  max-width: 34ch;
+}
+.contact-list li:first-child a {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #0c0d0c;
+}
+:root[data-theme="light"] .contact-list li:first-child a {
+  color: #fff;
+}
+.contact-list li:first-child a .m,
+.contact-list li:first-child a .contact-label {
+  color: inherit;
+}
+.contact-list li a {
+  transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+.contact-list li a:hover {
+  transform: translateY(-3px);
+}
+
+.job .period {
+  white-space: nowrap;
+}
+@media (min-width: 46rem) {
+  .job {
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+  }
+}
+.contact-list li:first-child a .ico {
+  color: inherit;
+}

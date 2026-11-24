@@ -45,6 +45,16 @@ export default function ProjectSheet({ sheet, locale, t, projects }: Props) {
                 <Link href={`/${locale}/projects/${p.slug}`}>{p.name}</Link>
               </h3>
               <p className="pcard-tag">{rich(p.tagline)}</p>
+              <dl className="pb">
+                <div>
+                  <dt>{t.project.problem}</dt>
+                  <dd>{rich(p.problem)}</dd>
+                </div>
+                <div>
+                  <dt>{t.project.built}</dt>
+                  <dd>{rich(p.built)}</dd>
+                </div>
+              </dl>
               <ul className="stats">
                 {p.stats.map((s) => (
                   <li key={s.value}>

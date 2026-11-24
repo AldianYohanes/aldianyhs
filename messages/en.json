@@ -76,7 +76,9 @@
     "screenshotEmpty": "No screenshot is published for this project.",
     "highlights": "Key points",
     "caseStudy": "Case study",
-    "brand": "The business behind it"
+    "brand": "The business behind it",
+    "problem": "Problem",
+    "built": "Built"
   },
   "diagram": {
     "hint": "Hover or focus a node to trace its links. Press a node to pin its details. Arrow keys move between nodes.",

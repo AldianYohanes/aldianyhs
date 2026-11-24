@@ -10,6 +10,8 @@ export const id: LocaleContent = {
       slug: "museup-os",
       name: "MuseUp OS",
       tagline: "Sistem operasional untuk bisnis minuman dengan banyak cabang.",
+      problem: "Aplikasi web pertamanya punya data produk berantakan dan bug di laporan serta penggajian.",
+      built: "ERP kecil untuk beberapa cabang: penjualan offline, sesi kas, stok per lot, keuangan, dan staf.",
       stats: [
         {
           "value": "25",
@@ -245,6 +247,8 @@ export const id: LocaleContent = {
       slug: "museup-v1",
       name: "MuseUp v1",
       tagline: "Keanggotaan, pesanan, dan pengelolaan kru untuk Alleyway Muse.",
+      problem: "Alleyway Muse butuh satu tempat untuk pesanan, stok, penggajian, dan KPI.",
+      built: "Aplikasi web Next.js untuk semua itu, ditambah aplikasi Flutter awal untuk keanggotaan.",
       stats: [
         {
           "value": "3",
@@ -452,6 +456,8 @@ export const id: LocaleContent = {
       slug: "healthyone",
       name: "HealthyOne",
       tagline: "Sistem informasi klinik dan apotek daring, dari magang saya.",
+      problem: "Satu produk klinik terpecah di beberapa repositori front end.",
+      built: "Pilot saat satu aplikasi shell memuat halaman dari repositori lain saat dijalankan.",
       stats: [
         {
           "value": "Multi‑repo",
@@ -643,6 +649,8 @@ export const id: LocaleContent = {
       slug: "stokgent",
       name: "Stokgent",
       tagline: "Asisten multi-agen untuk pengelolaan suku cadang yang berjalan di peramban.",
+      problem: "Mengelola stok toko suku cadang dengan aman lewat obrolan.",
+      built: "Router meneruskan tiap permintaan ke agen spesialis, modelnya jalan di peramban, dan tiap perubahan stok butuh PIN.",
       stats: [
         {
           "value": "2",
@@ -921,6 +929,8 @@ export const id: LocaleContent = {
       slug: "notulax",
       name: "NotulaX",
       tagline: "Mengubah rekaman rapat menjadi catatan terstruktur dalam Bahasa Indonesia.",
+      problem: "Rekaman rapat harus jadi notulen.",
+      built: "Unggah rekaman, lalu dapat transkrip dan ringkasan poin utama.",
       stats: [
         {
           "value": "29 d",

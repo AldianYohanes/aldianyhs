@@ -66,6 +66,8 @@ export interface ProjectText {
   name: string;
   tagline: string;
   /** Three big facts for the project card. */
+  problem: string;
+  built: string;
   stats: ProjectStat[];
   summary: string;
   role: string;

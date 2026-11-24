@@ -76,7 +76,9 @@
     "screenshotEmpty": "Belum ada tangkapan layar yang dipublikasikan untuk proyek ini.",
     "highlights": "Poin utama",
     "caseStudy": "Studi kasus",
-    "brand": "Bisnis di baliknya"
+    "brand": "Bisnis di baliknya",
+    "problem": "Masalah",
+    "built": "Dibangun"
   },
   "diagram": {
     "hint": "Arahkan kursor atau fokus ke sebuah simpul untuk menelusuri sambungannya. Tekan simpul untuk menyematkan keterangannya. Tombol panah berpindah antar simpul.",
