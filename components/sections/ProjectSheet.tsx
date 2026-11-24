@@ -21,13 +21,12 @@ interface Props {
 const stateIcon = { active: "[~]", done: "[x]" } as const;
 
 /** One big card per project: facts and links on one side, the real app (or its drawing) on the other, the architecture below. */
-export default function ProjectSheet({ sheet, locale, t, projects, first }: Props) {
+export default function ProjectSheet({ sheet, locale, t, projects }: Props) {
   const list = projects.filter((p) => p.sheet === sheet);
   if (list.length === 0) return null;
   return (
     <section id={sheet} className="projects" aria-labelledby={`${sheet}-title`}>
       <header className="projects-head">
-        {first && <span className="kicker">{t.sheets.projects}</span>}
         <h2 id={`${sheet}-title`}>{t.sheets[sheet]}</h2>
       </header>
       {list.map((p, i) => {
@@ -75,10 +74,7 @@ export default function ProjectSheet({ sheet, locale, t, projects, first }: Prop
                 )}
               </ViewTransition>
             </div>
-            <figure className="pcard-diagram">
-              <figcaption>
-                <span className="kicker">{t.project.architecture}</span>
-              </figcaption>
+            <figure className="pcard-diagram" aria-hidden="true">
               <DiagramThumb id={`card-${p.slug}`} data={p.architecture} />
             </figure>
           </article>

@@ -4,7 +4,7 @@ import { person } from "@/content/shared";
 import { rich, type Locale } from "@/lib/i18n";
 import HeroParticles from "../patterns/HeroParticles";
 
-export default function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
+export default function Hero({ t }: { locale: Locale; t: Dictionary }) {
   const [first, ...rest] = person.name.split(" ");
   return (
     <section id="hero" className="hero" aria-label={t.sheets.hero}>
@@ -23,9 +23,6 @@ export default function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
           {t.hero.ctaContact}
         </Link>
       </div>
-      <Link className="scroll-cue" href="#business" aria-hidden="true" tabIndex={-1}>
-        <span>{locale === "id" ? "gulir" : "scroll"}</span>
-      </Link>
     </section>
   );
 }
