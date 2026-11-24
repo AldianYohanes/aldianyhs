@@ -56,10 +56,17 @@ export interface ProjectFacts {
   state: "active" | "done";
 }
 
+export interface ProjectStat {
+  value: string;
+  label: string;
+}
+
 export interface ProjectText {
   slug: string;
   name: string;
   tagline: string;
+  /** Three big facts for the project card. */
+  stats: ProjectStat[];
   summary: string;
   role: string;
   status: string;

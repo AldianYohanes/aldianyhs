@@ -4,6 +4,8 @@ import { layoutDiagram } from "@/lib/diagram-layout";
 import { rich } from "@/lib/i18n";
 import DiagramView from "./DiagramView";
 
+const MAX_WIDE = 860;
+
 interface Props {
   /** Stable id: seeds the sketch jitter, so it must not change between renders. */
   id: string;
@@ -12,7 +14,9 @@ interface Props {
 }
 
 export default async function Diagram({ id, data, t }: Props) {
-  const [h, v] = await Promise.all([layoutDiagram(id, data, "RIGHT"), layoutDiagram(id, data, "DOWN")]);
+  const [right, v] = await Promise.all([layoutDiagram(id, data, "RIGHT"), layoutDiagram(id, data, "DOWN")]);
+  // Wide layouts shrink their text in a narrow column, so they fall back to the vertical one.
+  const h = right.width <= MAX_WIDE ? right : v;
   const label = (nodeId: string) => data.nodes.find((n) => n.id === nodeId)?.label ?? nodeId;
   const nodeText = Object.fromEntries(
     data.nodes.map((n) => [n.id, { label: n.label, detail: n.detail ? rich(n.detail) : undefined }]),

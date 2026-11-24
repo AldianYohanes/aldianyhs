@@ -11,6 +11,20 @@ export const en: LocaleContent = {
       slug: "museup-os",
       name: "MuseUp OS",
       tagline: "Operations system for a multi-branch beverage business.",
+      stats: [
+        {
+          "value": "25",
+          "label": "changes per sync batch"
+        },
+        {
+          "value": "0",
+          "label": "network needed to ring up a sale"
+        },
+        {
+          "value": "1",
+          "label": "ledger of every synced change"
+        }
+      ],
       summary:
         "An internal system for Alleyway Muse that brings point of sale, stock, finance and customers into one place. It is built offline-first so a shift keeps running when the connection drops.",
       role: "Design and full-stack development",
@@ -59,22 +73,79 @@ export const en: LocaleContent = {
         "A wrong Supabase site URL sent logins to localhost, and a Vercel build ran the wrong command until I added a config file. Small settings cost real hours.",
       ],
       flow: {
-        caption: "Flow of a sale from the POS app to the database",
-        nodes: [
-          { id: "pos", label: "POS app", detail: "A PWA that the crew use on a phone or tablet. It keeps working with no connection." },
-          { id: "ldb", label: "Local database", detail: "Each sale is saved on the device first, so a dropped connection never loses it." },
-          { id: "sync", label: "Sync queue", detail: "Sends sales as idempotent mutations. Retrying after a failure cannot create a duplicate." },
-          { id: "core", label: "TypeScript core", primary: true, detail: "Validates the sale and recalculates the price from the menu version stored on the order." },
-          { id: "db", label: "Postgres", detail: "Row-level security is on. Every void and correction leaves an audit trail." },
-          { id: "flag", label: "Review flags", detail: "Odd data, such as a price mismatch or a clock more than 10 minutes off, is accepted and flagged instead of rejected." },
+        "caption": "Flow of a sale from the POS to the ledger",
+        "nodes": [
+          {
+            "id": "sale",
+            "label": "Sale on the POS",
+            "detail": "A cashier completes a sale in the POS screens. No network is needed for this step."
+          },
+          {
+            "id": "outbox",
+            "label": "Outbox (IndexedDB)",
+            "detail": "The sale is queued on the device with a sequence number, a random id and the client time."
+          },
+          {
+            "id": "flush",
+            "label": "flushOutbox()",
+            "detail": "Sends the outbox in batches of at most 25, in order of sequence number."
+          },
+          {
+            "id": "route",
+            "label": "POST /pos/api/sync",
+            "detail": "The server route that receives a batch from one device."
+          },
+          {
+            "id": "ingest",
+            "label": "ingestMutations()",
+            "detail": "Applies each mutation in its own transaction in packages/core. A mutation it has already seen is recognised as a duplicate.",
+            "primary": true
+          },
+          {
+            "id": "ledger",
+            "label": "processed_mutations",
+            "detail": "Records each mutation as applied or flagged. The ledger is append-only."
+          },
+          {
+            "id": "flags",
+            "label": "sync_flags",
+            "detail": "A flagged mutation (for example a clock that is off) is still accepted, and a flag row is added for review."
+          }
         ],
-        edges: [
-          { from: "pos", to: "ldb", step: 1, label: "save" },
-          { from: "ldb", to: "sync", step: 2 },
-          { from: "sync", to: "core", step: 3, label: "idempotent" },
-          { from: "core", to: "db", step: 4 },
-          { from: "core", to: "flag", step: 5, optional: true },
-        ],
+        "edges": [
+          {
+            "from": "sale",
+            "to": "outbox",
+            "step": 1
+          },
+          {
+            "from": "outbox",
+            "to": "flush",
+            "step": 2
+          },
+          {
+            "from": "flush",
+            "to": "route",
+            "step": 3,
+            "label": "max 25"
+          },
+          {
+            "from": "route",
+            "to": "ingest",
+            "step": 4
+          },
+          {
+            "from": "ingest",
+            "to": "ledger",
+            "step": 5
+          },
+          {
+            "from": "ingest",
+            "to": "flags",
+            "step": 6,
+            "optional": true
+          }
+        ]
       },
       architecture: {
         "caption": "Architecture of MuseUp OS",
@@ -175,6 +246,20 @@ export const en: LocaleContent = {
       slug: "museup-v1",
       name: "MuseUp v1",
       tagline: "Membership, orders and crew management for Alleyway Muse.",
+      stats: [
+        {
+          "value": "3",
+          "label": "order states: pending, confirmed, completed"
+        },
+        {
+          "value": "2",
+          "label": "ways to order: public or staff"
+        },
+        {
+          "value": "1",
+          "label": "payment modal for both"
+        }
+      ],
       summary:
         "The first system behind Alleyway Muse: a Next.js web app for orders, inventory, payroll and KPIs, plus an early Flutter app for membership. MuseUp OS grew out of it.",
       role: "Full-stack development",
@@ -210,18 +295,65 @@ export const en: LocaleContent = {
       ],
       lessons: ["Moving fast with a real business as the user is the best requirements document, and also how bad data sneaks in."],
       flow: {
-        caption: "Flow of an order in MuseUp v1",
-        nodes: [
-          { id: "cust", label: "Customer", detail: "Orders without logging in." },
-          { id: "pend", label: "Pending order", detail: "Every new order arrives here first." },
-          { id: "queue", label: "Staff queue", detail: "Staff move orders through the queue and apply vouchers." },
-          { id: "recipe", label: "Recipe modal", detail: "Shows the recipe card so the drink is made the same way each time." },
+        "caption": "How an order is created in MuseUp v1",
+        "nodes": [
+          {
+            "id": "cart",
+            "label": "Menu and cart",
+            "detail": "Items are picked on the menu and held in a Zustand cart store."
+          },
+          {
+            "id": "modal",
+            "label": "Payment modal",
+            "detail": "One payment modal serves both public customers and logged-in staff. It checks which of the two is ordering.",
+            "primary": true
+          },
+          {
+            "id": "pending",
+            "label": "POST /api/orders/pending",
+            "detail": "A public endpoint with no login. It creates the order with status pending."
+          },
+          {
+            "id": "confirmed",
+            "label": "POST /api/orders/confirmed",
+            "detail": "Used by logged-in staff. It creates the order with status confirmed."
+          },
+          {
+            "id": "split",
+            "label": "Split bill",
+            "detail": "A bill shared between payers: one order is created for each payer."
+          },
+          {
+            "id": "complete",
+            "label": "POST /api/orders/complete",
+            "detail": "Creates the order with status completed. Called from the split-bill page."
+          }
         ],
-        edges: [
-          { from: "cust", to: "pend", step: 1 },
-          { from: "pend", to: "queue", step: 2, label: "vouchers" },
-          { from: "queue", to: "recipe", step: 3 },
-        ],
+        "edges": [
+          {
+            "from": "cart",
+            "to": "modal"
+          },
+          {
+            "from": "modal",
+            "to": "pending",
+            "label": "public"
+          },
+          {
+            "from": "modal",
+            "to": "confirmed",
+            "label": "staff"
+          },
+          {
+            "from": "cart",
+            "to": "split",
+            "optional": true
+          },
+          {
+            "from": "split",
+            "to": "complete"
+          }
+        ]
       },
       architecture: {
         "caption": "Architecture of MuseUp v1",
@@ -321,6 +453,20 @@ export const en: LocaleContent = {
       slug: "healthyone",
       name: "HealthyOne",
       tagline: "Clinic information system and e-pharmacy, from my internship.",
+      stats: [
+        {
+          "value": "Multi-repo",
+          "label": "each front end in its own repository"
+        },
+        {
+          "value": "1 shell",
+          "label": "loads every page at runtime"
+        },
+        {
+          "value": "Module Federation",
+          "label": "the way pages are shared"
+        }
+      ],
       summary:
         "A healthcare product at Pharos Group, split across several front-end repositories. I worked on its Flutter and React front ends, and on a pilot where one shell app loads pages from the other repositories at runtime with Module Federation. Source code is private, so this page covers the concepts only.",
       role: "Full-stack developer intern",
@@ -498,6 +644,20 @@ export const en: LocaleContent = {
       slug: "stokgent",
       name: "Stokgent",
       tagline: "Multi-agent assistant for spare-parts management that runs in the browser.",
+      stats: [
+        {
+          "value": "2",
+          "label": "stages: propose, then confirm with a PIN"
+        },
+        {
+          "value": "1",
+          "label": "atomic database call writes the stock"
+        },
+        {
+          "value": "0",
+          "label": "stock writes by an agent alone"
+        }
+      ],
       summary:
         "My undergraduate thesis, built around the spare-parts shop of Prima Motor Volvo. A router hands each request to a specialist agent, and the language model runs locally in the browser through WebGPU.",
       role: "Thesis research and development",
@@ -544,23 +704,90 @@ export const en: LocaleContent = {
         "One run scored zero because of a bug in my business ID, not the model, so a failing run is not always the model's fault.",
       ],
       flow: {
-        caption: "Flow of a staff message through the agents",
-        nodes: [
-          { id: "msg", label: "Staff message", detail: "Typed in the chat on the PWA." },
-          { id: "router", label: "Router agent", primary: true, detail: "Sorts each message into a query, a transaction or off-topic." },
-          { id: "query", label: "Query agent", detail: "Only reads. It cannot change stock." },
-          { id: "tx", label: "Transaction agent", detail: "Only proposes stock changes. It never executes them." },
-          { id: "valid", label: "Server validation", detail: "Validation and authorization are deterministic and run on the server. A stock change needs a staff PIN, whatever the model says." },
-          { id: "db", label: "Supabase", detail: "Postgres with row-level security as a second defense." },
+        "caption": "How a stock change from chat is proposed, confirmed and written",
+        "nodes": [
+          {
+            "id": "msg",
+            "label": "Staff message",
+            "detail": "For example: ten filters came in to the warehouse."
+          },
+          {
+            "id": "router",
+            "label": "Router",
+            "detail": "Picks the transaction agent for a message that changes stock."
+          },
+          {
+            "id": "ta",
+            "label": "Transaction agent",
+            "detail": "Works out the change and proposes it. It cannot write stock."
+          },
+          {
+            "id": "stage1",
+            "label": "update-stock",
+            "detail": "Stage one. The route checks the staff member, logs the intent in agent_audit_log as pending and does not change stock."
+          },
+          {
+            "id": "pin",
+            "label": "PinConfirmDialog",
+            "detail": "The chat shows the proposal and asks the staff member for their PIN.",
+            "primary": true
+          },
+          {
+            "id": "confirm",
+            "label": "update-stock/confirm",
+            "detail": "Stage two. It rechecks the PIN (reconfirmPin), then runs one atomic database call."
+          },
+          {
+            "id": "db",
+            "label": "Supabase",
+            "detail": "The atomic call writes the stock transaction and updates the stock."
+          },
+          {
+            "id": "reject",
+            "label": "reject",
+            "detail": "Cancelling the dialog calls this route, which closes the pending proposal. Calling it twice is safe."
+          }
         ],
-        edges: [
-          { from: "msg", to: "router", step: 1 },
-          { from: "router", to: "query", step: 2, label: "read" },
-          { from: "router", to: "tx", step: 2, label: "propose" },
-          { from: "query", to: "db", step: 3 },
-          { from: "tx", to: "valid", step: 3, label: "PIN" },
-          { from: "valid", to: "db", step: 4 },
-        ],
+        "edges": [
+          {
+            "from": "msg",
+            "to": "router",
+            "step": 1
+          },
+          {
+            "from": "router",
+            "to": "ta",
+            "step": 2,
+            "label": "transaction"
+          },
+          {
+            "from": "ta",
+            "to": "stage1",
+            "step": 3
+          },
+          {
+            "from": "stage1",
+            "to": "pin",
+            "step": 4
+          },
+          {
+            "from": "pin",
+            "to": "confirm",
+            "step": 5,
+            "label": "PIN"
+          },
+          {
+            "from": "confirm",
+            "to": "db",
+            "step": 6
+          },
+          {
+            "from": "pin",
+            "to": "reject",
+            "optional": true,
+            "label": "cancel"
+          }
+        ]
       },
       architecture: {
         "caption": "Architecture of Stokgent",
@@ -695,6 +922,20 @@ export const en: LocaleContent = {
       slug: "notulax",
       name: "NotulaX",
       tagline: "Turns meeting audio into structured notes in Indonesian.",
+      stats: [
+        {
+          "value": "29 s",
+          "label": "audio chunks"
+        },
+        {
+          "value": "16 kHz",
+          "label": "mono audio for Whisper"
+        },
+        {
+          "value": "40-150",
+          "label": "tokens in the summary"
+        }
+      ],
       summary:
         "A natural language processing course project. You upload a meeting recording, it transcribes the speech, then summarizes the key discussion points.",
       role: "Design and development",

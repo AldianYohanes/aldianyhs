@@ -558,8 +558,7 @@ figure {
 }
 .dg-v {
   display: none;
-  max-width: calc(var(--cell-w) * 40);
-  margin: 0 auto;
+  margin: 0;
 }
 @container (max-width: 40rem) {
   .dg-h {
@@ -1427,4 +1426,103 @@ body {
   to {
     clip-path: inset(0 0 0 0);
   }
+}
+
+/* ===== Round 5: one type scale =====
+   Body 19-20px, labels 15-16px, headings 28-48px, hero at most 72px. Nothing under 14px on screen. */
+body {
+  font-size: calc(var(--font-size-cell) * 1.25);
+  line-height: calc(var(--cell-h) * 1.25);
+}
+h1 {
+  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
+}
+.hero h1 {
+  font-size: clamp(2.75rem, 1.5rem + 4vw, 4.5rem);
+}
+.hero .statement {
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+  line-height: calc(var(--cell-h) * 1.4);
+}
+.hero {
+  min-height: calc(100svh - var(--cell-h) * 9);
+}
+.sheet-head h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+}
+.bignum {
+  font-size: clamp(3rem, 2.4rem + 3vw, 4.5rem);
+}
+.lede {
+  font-size: calc(var(--font-size-cell) * 1.35);
+  line-height: calc(var(--cell-h) * 1.2);
+}
+.proj-main h3 {
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+}
+.skill-group h3 {
+  font-size: calc(var(--font-size-cell) * 1.4);
+}
+.statement-sm {
+  font-size: calc(var(--font-size-cell) * 1.4);
+}
+
+/* Scroll scene: layer list gets bigger, parts list gets smaller */
+.slab strong {
+  font-size: calc(var(--font-size-cell) * 1.35);
+}
+.slab ul {
+  font-size: calc(var(--font-size-cell) * 1);
+}
+.balloon {
+  font-size: calc(var(--font-size-cell) * 1);
+}
+.bom h3 {
+  font-size: calc(var(--font-size-cell) * 1.3);
+}
+.bom p {
+  font-size: calc(var(--font-size-cell) * 1);
+  line-height: calc(var(--cell-h) * 0.95);
+}
+
+/* Text inside drawings keeps a readable size */
+.art text {
+  font-size: 22px;
+}
+.art .tm {
+  font-size: 14px;
+}
+.dg {
+  margin-inline: 0;
+}
+
+/* Round 5b: labels and the left menu move up to 16-17px; thumbnail marks stay readable */
+.m,
+.mono,
+code,
+pre,
+.rule,
+.lk,
+.empty,
+summary,
+.chip,
+.state,
+.text-link {
+  font-size: calc(var(--font-size-cell) * 1.05);
+}
+.menu-list a,
+.rail a {
+  font-size: calc(var(--font-size-cell) * 1.1);
+}
+.rail .name {
+  font-size: calc(var(--font-size-cell) * 1.4);
+}
+.proj-thumb .art .tm {
+  font-size: 22px;
+}
+.hero-figure {
+  display: block;
+}
+.hero-figure .thumb {
+  margin-inline: auto;
 }

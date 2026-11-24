@@ -73,6 +73,7 @@ function Svg({
     <svg
       className={`dg ${cls}`}
       viewBox={`0 0 ${layout.width} ${layout.height}`}
+      style={{ width: layout.width, maxWidth: "100%" }}
       role="group"
       aria-label={caption}
     >

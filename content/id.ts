@@ -10,6 +10,20 @@ export const id: LocaleContent = {
       slug: "museup-os",
       name: "MuseUp OS",
       tagline: "Sistem operasional untuk bisnis minuman dengan banyak cabang.",
+      stats: [
+        {
+          "value": "25",
+          "label": "perubahan per batch sinkron"
+        },
+        {
+          "value": "0",
+          "label": "jaringan dibutuhkan untuk mencatat penjualan"
+        },
+        {
+          "value": "1",
+          "label": "buku besar semua perubahan yang tersinkron"
+        }
+      ],
       summary:
         "Sistem internal Alleyway Muse yang menyatukan kasir, stok, keuangan, dan pelanggan di satu tempat. Sistem ini dibuat <en>offline-first</en> supaya satu <en>shift</en> tetap berjalan saat koneksi putus.",
       role: "Perancangan dan pengembangan <en>full-stack</en>",
@@ -58,22 +72,79 @@ export const id: LocaleContent = {
         "<en>Site URL</en> Supabase yang salah mengarahkan login ke <en>localhost</en>, dan <en>build</en> Vercel menjalankan perintah yang keliru sampai saya menambahkan berkas konfigurasi. Pengaturan kecil bisa memakan berjam-jam.",
       ],
       flow: {
-        caption: "Alur satu penjualan dari aplikasi kasir sampai basis data",
-        nodes: [
-          { id: "pos", label: "Aplikasi kasir", detail: "<en>PWA</en> yang dipakai kru di ponsel atau tablet. Tetap jalan tanpa koneksi." },
-          { id: "ldb", label: "Basis data lokal", detail: "Setiap penjualan disimpan di perangkat dulu, jadi koneksi yang putus tidak membuatnya hilang." },
-          { id: "sync", label: "Antrean sinkronisasi", detail: "Mengirim penjualan sebagai perubahan yang <en>idempotent</en>. Mengulang setelah gagal tidak membuat duplikat." },
-          { id: "core", label: "Inti TypeScript", primary: true, detail: "Memeriksa penjualan dan menghitung ulang harga dari versi menu yang tersimpan di pesanan." },
-          { id: "db", label: "Postgres", detail: "<en>Row-level security</en> aktif. Setiap pembatalan dan koreksi meninggalkan jejak audit." },
-          { id: "flag", label: "Tanda tinjauan", detail: "Data janggal, seperti harga tidak cocok atau jam meleset lebih dari 10 menit, diterima dan diberi tanda, bukan ditolak." },
+        "caption": "Alur satu penjualan dari kasir sampai buku besar",
+        "nodes": [
+          {
+            "id": "sale",
+            "label": "Penjualan di POS",
+            "detail": "Kasir menyelesaikan penjualan di layar POS. Langkah ini tidak butuh jaringan."
+          },
+          {
+            "id": "outbox",
+            "label": "Outbox (IndexedDB)",
+            "detail": "Penjualan diantre di perangkat dengan nomor urut, id acak, dan waktu klien."
+          },
+          {
+            "id": "flush",
+            "label": "flushOutbox()",
+            "detail": "Mengirim <en>outbox</en> per batch paling banyak 25, sesuai nomor urut."
+          },
+          {
+            "id": "route",
+            "label": "POST /pos/api/sync",
+            "detail": "Rute server yang menerima satu batch dari satu perangkat."
+          },
+          {
+            "id": "ingest",
+            "label": "ingestMutations()",
+            "detail": "Menerapkan tiap perubahan dalam transaksinya sendiri di packages/core. Perubahan yang sudah pernah diterima dikenali sebagai duplikat.",
+            "primary": true
+          },
+          {
+            "id": "ledger",
+            "label": "processed_mutations",
+            "detail": "Mencatat tiap perubahan sebagai diterapkan atau diberi tanda. Buku besarnya hanya bisa ditambah."
+          },
+          {
+            "id": "flags",
+            "label": "sync_flags",
+            "detail": "Perubahan yang diberi tanda (misalnya jam perangkat meleset) tetap diterima, dan satu baris tanda ditambahkan untuk ditinjau."
+          }
         ],
-        edges: [
-          { from: "pos", to: "ldb", step: 1, label: "simpan" },
-          { from: "ldb", to: "sync", step: 2 },
-          { from: "sync", to: "core", step: 3, label: "idempotent" },
-          { from: "core", to: "db", step: 4 },
-          { from: "core", to: "flag", step: 5, optional: true },
-        ],
+        "edges": [
+          {
+            "from": "sale",
+            "to": "outbox",
+            "step": 1
+          },
+          {
+            "from": "outbox",
+            "to": "flush",
+            "step": 2
+          },
+          {
+            "from": "flush",
+            "to": "route",
+            "step": 3,
+            "label": "maks 25"
+          },
+          {
+            "from": "route",
+            "to": "ingest",
+            "step": 4
+          },
+          {
+            "from": "ingest",
+            "to": "ledger",
+            "step": 5
+          },
+          {
+            "from": "ingest",
+            "to": "flags",
+            "step": 6,
+            "optional": true
+          }
+        ]
       },
       architecture: {
         "caption": "Arsitektur MuseUp OS",
@@ -174,6 +245,20 @@ export const id: LocaleContent = {
       slug: "museup-v1",
       name: "MuseUp v1",
       tagline: "Keanggotaan, pesanan, dan pengelolaan kru untuk Alleyway Muse.",
+      stats: [
+        {
+          "value": "3",
+          "label": "status pesanan: tertunda, terkonfirmasi, selesai"
+        },
+        {
+          "value": "2",
+          "label": "cara memesan: umum atau staf"
+        },
+        {
+          "value": "1",
+          "label": "jendela pembayaran untuk keduanya"
+        }
+      ],
       summary:
         "Sistem pertama di balik Alleyway Muse: aplikasi web <en>Next.js</en> untuk pesanan, inventaris, penggajian, dan <en>KPI</en>, ditambah aplikasi <en>Flutter</en> awal untuk keanggotaan. MuseUp OS tumbuh dari sini.",
       role: "Pengembangan <en>full-stack</en>",
@@ -209,18 +294,65 @@ export const id: LocaleContent = {
       ],
       lessons: ["Bergerak cepat dengan bisnis nyata sebagai penggunanya adalah dokumen kebutuhan terbaik, sekaligus jalan masuk data buruk."],
       flow: {
-        caption: "Alur satu pesanan di MuseUp v1",
-        nodes: [
-          { id: "cust", label: "Pelanggan", detail: "Memesan tanpa login." },
-          { id: "pend", label: "Pesanan tertunda", detail: "Setiap pesanan baru masuk ke sini dulu." },
-          { id: "queue", label: "Antrean staf", detail: "Staf memindahkan pesanan sepanjang antrean dan memakai voucher." },
-          { id: "recipe", label: "Jendela resep", detail: "Menampilkan kartu resep supaya minuman dibuat dengan cara yang sama setiap kali." },
+        "caption": "Cara pesanan dibuat di MuseUp v1",
+        "nodes": [
+          {
+            "id": "cart",
+            "label": "Menu dan keranjang",
+            "detail": "Item dipilih di menu dan disimpan di <en>store</en> keranjang Zustand."
+          },
+          {
+            "id": "modal",
+            "label": "Jendela pembayaran",
+            "detail": "Satu jendela pembayaran melayani pelanggan umum dan staf yang sudah login. Ia memeriksa siapa yang sedang memesan.",
+            "primary": true
+          },
+          {
+            "id": "pending",
+            "label": "POST /api/orders/pending",
+            "detail": "<en>Endpoint</en> publik tanpa login. Membuat pesanan berstatus tertunda."
+          },
+          {
+            "id": "confirmed",
+            "label": "POST /api/orders/confirmed",
+            "detail": "Dipakai staf yang sudah login. Membuat pesanan berstatus terkonfirmasi."
+          },
+          {
+            "id": "split",
+            "label": "Bagi tagihan",
+            "detail": "Tagihan dibagi antar pembayar: satu pesanan dibuat untuk tiap pembayar."
+          },
+          {
+            "id": "complete",
+            "label": "POST /api/orders/complete",
+            "detail": "Membuat pesanan berstatus selesai. Dipanggil dari halaman bagi tagihan."
+          }
         ],
-        edges: [
-          { from: "cust", to: "pend", step: 1 },
-          { from: "pend", to: "queue", step: 2, label: "voucher" },
-          { from: "queue", to: "recipe", step: 3 },
-        ],
+        "edges": [
+          {
+            "from": "cart",
+            "to": "modal"
+          },
+          {
+            "from": "modal",
+            "to": "pending",
+            "label": "umum"
+          },
+          {
+            "from": "modal",
+            "to": "confirmed",
+            "label": "staf"
+          },
+          {
+            "from": "cart",
+            "to": "split",
+            "optional": true
+          },
+          {
+            "from": "split",
+            "to": "complete"
+          }
+        ]
       },
       architecture: {
         "caption": "Arsitektur MuseUp v1",
@@ -320,6 +452,20 @@ export const id: LocaleContent = {
       slug: "healthyone",
       name: "HealthyOne",
       tagline: "Sistem informasi klinik dan apotek daring, dari magang saya.",
+      stats: [
+        {
+          "value": "Multi-repo",
+          "label": "tiap front end di repositorinya sendiri"
+        },
+        {
+          "value": "1 shell",
+          "label": "memuat semua halaman saat berjalan"
+        },
+        {
+          "value": "Module Federation",
+          "label": "cara halaman dibagikan"
+        }
+      ],
       summary:
         "Produk kesehatan di Pharos Group yang terbagi ke beberapa repositori <en>front end</en>. Saya mengerjakan <en>front end</en> <en>Flutter</en> dan <en>React</en>-nya, serta <en>pilot</en> di mana satu aplikasi <en>shell</en> memuat halaman dari repositori lain saat <en>runtime</en> dengan <en>Module Federation</en>. Kode sumbernya privat, jadi halaman ini hanya membahas konsepnya.",
       role: "Magang <en>full-stack developer</en>",
@@ -497,6 +643,20 @@ export const id: LocaleContent = {
       slug: "stokgent",
       name: "Stokgent",
       tagline: "Asisten multi-agen untuk pengelolaan suku cadang yang berjalan di peramban.",
+      stats: [
+        {
+          "value": "2",
+          "label": "tahap: usul, lalu konfirmasi dengan PIN"
+        },
+        {
+          "value": "1",
+          "label": "panggilan basis data atomik menulis stok"
+        },
+        {
+          "value": "0",
+          "label": "penulisan stok oleh agen sendirian"
+        }
+      ],
       summary:
         "Skripsi saya, dibangun di sekitar toko suku cadang Prima Motor Volvo. Sebuah <en>router</en> meneruskan setiap permintaan ke agen yang sesuai, dan model bahasanya berjalan lokal di peramban lewat <en>WebGPU</en>.",
       role: "Penelitian dan pengembangan skripsi",
@@ -543,23 +703,90 @@ export const id: LocaleContent = {
         "Satu <en>run</en> bernilai nol karena <en>bug</en> pada ID bisnis saya, bukan karena modelnya, jadi <en>run</en> yang gagal belum tentu salah model.",
       ],
       flow: {
-        caption: "Alur satu pesan staf melewati para agen",
-        nodes: [
-          { id: "msg", label: "Pesan staf", detail: "Diketik di <en>chat</en> pada <en>PWA</en>." },
-          { id: "router", label: "Agen router", primary: true, detail: "Memilah setiap pesan menjadi pertanyaan, transaksi, atau di luar topik." },
-          { id: "query", label: "Agen query", detail: "Hanya membaca. Tidak bisa mengubah stok." },
-          { id: "tx", label: "Agen transaksi", detail: "Hanya mengusulkan perubahan stok. Tidak pernah menjalankannya." },
-          { id: "valid", label: "Validasi server", detail: "Validasi dan otorisasi berjalan di server dengan aturan yang pasti. Perubahan stok butuh <en>PIN</en> staf, apa pun kata modelnya." },
-          { id: "db", label: "Supabase", detail: "<en>Postgres</en> dengan <en>row-level security</en> sebagai pertahanan kedua." },
+        "caption": "Cara perubahan stok dari <en>chat</en> diusulkan, dikonfirmasi, dan ditulis",
+        "nodes": [
+          {
+            "id": "msg",
+            "label": "Pesan staf",
+            "detail": "Misalnya: sepuluh filter masuk ke gudang."
+          },
+          {
+            "id": "router",
+            "label": "Router",
+            "detail": "Memilih agen transaksi untuk pesan yang mengubah stok."
+          },
+          {
+            "id": "ta",
+            "label": "Agen transaksi",
+            "detail": "Menyusun perubahannya dan mengusulkannya. Tidak bisa menulis stok."
+          },
+          {
+            "id": "stage1",
+            "label": "update-stock",
+            "detail": "Tahap satu. Rute memeriksa staf, mencatat niat di agent_audit_log berstatus tertunda, dan tidak mengubah stok."
+          },
+          {
+            "id": "pin",
+            "label": "PinConfirmDialog",
+            "detail": "<en>Chat</en> menampilkan usulan dan meminta <en>PIN</en> staf.",
+            "primary": true
+          },
+          {
+            "id": "confirm",
+            "label": "update-stock/confirm",
+            "detail": "Tahap dua. Memeriksa ulang <en>PIN</en> (reconfirmPin), lalu menjalankan satu panggilan basis data atomik."
+          },
+          {
+            "id": "db",
+            "label": "Supabase",
+            "detail": "Panggilan atomik itu menulis transaksi stok dan memperbarui stoknya."
+          },
+          {
+            "id": "reject",
+            "label": "reject",
+            "detail": "Membatalkan dialog memanggil rute ini, yang menutup usulan tertunda. Aman dipanggil dua kali."
+          }
         ],
-        edges: [
-          { from: "msg", to: "router", step: 1 },
-          { from: "router", to: "query", step: 2, label: "baca" },
-          { from: "router", to: "tx", step: 2, label: "usul" },
-          { from: "query", to: "db", step: 3 },
-          { from: "tx", to: "valid", step: 3, label: "PIN" },
-          { from: "valid", to: "db", step: 4 },
-        ],
+        "edges": [
+          {
+            "from": "msg",
+            "to": "router",
+            "step": 1
+          },
+          {
+            "from": "router",
+            "to": "ta",
+            "step": 2,
+            "label": "transaksi"
+          },
+          {
+            "from": "ta",
+            "to": "stage1",
+            "step": 3
+          },
+          {
+            "from": "stage1",
+            "to": "pin",
+            "step": 4
+          },
+          {
+            "from": "pin",
+            "to": "confirm",
+            "step": 5,
+            "label": "PIN"
+          },
+          {
+            "from": "confirm",
+            "to": "db",
+            "step": 6
+          },
+          {
+            "from": "pin",
+            "to": "reject",
+            "optional": true,
+            "label": "batal"
+          }
+        ]
       },
       architecture: {
         "caption": "Arsitektur Stokgent",
@@ -694,6 +921,20 @@ export const id: LocaleContent = {
       slug: "notulax",
       name: "NotulaX",
       tagline: "Mengubah rekaman rapat menjadi catatan terstruktur dalam Bahasa Indonesia.",
+      stats: [
+        {
+          "value": "29 d",
+          "label": "potongan audio"
+        },
+        {
+          "value": "16 kHz",
+          "label": "audio mono untuk Whisper"
+        },
+        {
+          "value": "40-150",
+          "label": "token pada ringkasan"
+        }
+      ],
       summary:
         "Proyek mata kuliah pemrosesan bahasa alami. Anda mengunggah rekaman rapat, sistem mentranskripsikan ucapannya, lalu merangkum poin-poin pembahasan.",
       role: "Perancangan dan pengembangan",
