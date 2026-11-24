@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/content";
-import { sheetNumber, revised, type SheetKey } from "@/content/shared";
+import { sheetNumber, type SheetKey } from "@/content/shared";
 import type { Locale } from "@/lib/i18n";
-import TitleBlock from "./TitleBlock";
 
 interface Props {
   sheet: SheetKey;
@@ -13,8 +12,8 @@ interface Props {
   children: ReactNode;
 }
 
-/** A sheet of the drawing set: big number, heading, content, and a closing title block (DESIGN 4.2). */
-export default function SheetFrame({ sheet, locale, t, heading = true, children }: Props) {
+/** A sheet of the drawing set: big number, heading, content, and a thin closing rule. */
+export default function SheetFrame({ sheet, t, heading = true, children }: Props) {
   const no = sheetNumber(sheet);
   const title = t.sheets[sheet];
   return (
@@ -31,7 +30,7 @@ export default function SheetFrame({ sheet, locale, t, heading = true, children 
         </div>
       </div>
       {children}
-      <TitleBlock no={no} title={title} revised={revised} locale={locale} t={t.titleblock} />
+      <div className="sheet-end" aria-hidden="true" />
     </section>
   );
 }

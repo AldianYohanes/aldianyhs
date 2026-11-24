@@ -67,7 +67,7 @@ export default function AsciiField() {
       const cols = Math.ceil(W / cw) + 1;
       const rows = Math.ceil(H / ch);
       const sy = scrollY * 0.012;
-      const strength = still ? 0 : Math.max(0, 1 - (t - pointer.t) / 1800);
+      const strength = still ? 0 : Math.max(0, 1 - (t - pointer.t) / 2600);
       const px = pointer.x / cw;
       const py = pointer.y / ch;
       const layers: string[][] = [[], [], []];
@@ -77,11 +77,11 @@ export default function AsciiField() {
         const row = ["", "", ""];
         for (let x = 0; x < cols; x++) {
           // Quieter toward the middle so the reading column stays calm.
-          const edge = Math.min(1, 0.06 + Math.max(0, Math.abs(x - cols / 2) - Math.min(37, cols / 2 - 3)) / 9);
+          const edge = Math.min(1, 0.22 + Math.max(0, Math.abs(x - cols / 2) - Math.min(37, cols / 2 - 3)) / 9);
           const v =
             ((Math.sin(x * 0.11 + t * 0.00018) + Math.sin(y * 0.21 - t * 0.00013 + sy) + Math.sin((x * 0.7 + y) * 0.06 + t * 0.0001)) / 6 + 0.5) *
             edge;
-          let influence = strength * Math.max(0, 1 - Math.hypot(x - px, (y - py) * 2.5) / 9);
+          let influence = strength * Math.max(0, 1 - Math.hypot(x - px, (y - py) * 2.5) / 14);
           for (const r of ripples) {
             const d = Math.hypot(x - r.x, (y - r.y) * 2.5);
             const k = Math.abs(d - (t - r.t) * 0.016);
@@ -97,7 +97,7 @@ export default function AsciiField() {
 
       cx.clearRect(0, 0, W, H);
       ([
-        [ink, 0.05],
+        [ink, 0.1],
         [ink, 0.2],
         [accent, 0.9],
       ] as const).forEach(([color, alpha], q) => {

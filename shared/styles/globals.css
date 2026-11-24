@@ -2161,3 +2161,235 @@ h3 {
 .contact-list .m {
   font-size: max(0.95rem, var(--font-size-cell));
 }
+
+/* ===== Round 7: execution fixes (balance, rhythm, hover, background) ===== */
+
+/* One thin rule closes a sheet; the old title table is gone */
+.titleblock {
+  display: none;
+}
+.sheet-end {
+  height: 0;
+  border-top: 1px solid var(--color-line);
+  margin-top: var(--spacing-y-4);
+}
+.sheet {
+  padding-top: var(--spacing-y-4);
+}
+
+/* The rail fits its labels on one line */
+@media (min-width: 58rem) {
+  .page {
+    padding-left: calc(var(--cell-w) * 33);
+  }
+  .rail {
+    width: calc(var(--cell-w) * 31);
+  }
+}
+.rail a {
+  white-space: nowrap;
+}
+
+/* The page behind the column shows through a little more */
+.col {
+  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+}
+
+/* Hero: the name, then words on the left and three real plates lying on a desk on the right */
+.hero h1 {
+  margin: 0 0 var(--spacing-y-2);
+}
+.hero-row {
+  display: grid;
+  gap: var(--spacing-y-2) var(--spacing-x-6);
+  align-items: center;
+}
+@media (min-width: 58rem) {
+  .hero-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+.hero-text .role {
+  display: block;
+  margin-bottom: var(--spacing-y-1);
+}
+.desk {
+  position: relative;
+  min-height: clamp(18rem, 31vw, 26rem);
+}
+.desk-plate {
+  position: absolute;
+  display: block;
+  width: 64%;
+  left: calc(var(--i) * 17%);
+  top: calc(var(--i) * 15%);
+  z-index: calc(var(--i) + 1);
+  padding: 0.45rem 0.45rem 0;
+  border: 1px solid var(--color-line-strong);
+  border-top: 6px solid var(--stage);
+  background: var(--color-paper);
+  box-shadow: 0.4rem 0.4rem 0 var(--color-line);
+  color: var(--color-ink);
+  text-decoration: none;
+  transform: rotate(calc((var(--i) - 1) * 3.2deg));
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+.desk-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+}
+.desk-cap {
+  display: block;
+  padding: 0.35rem 0.1rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-cell);
+  color: var(--color-ink-muted);
+}
+.desk-plate:hover,
+.desk-plate:focus-visible {
+  z-index: 9;
+  transform: rotate(0deg) translateY(-0.5rem);
+  box-shadow: 0.7rem 0.7rem 0 var(--color-line-strong);
+}
+
+/* Proof strip: three equal plates, dates stay on one line */
+.proof ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+@media (max-width: 46rem) {
+  .proof ul {
+    grid-template-columns: 1fr;
+  }
+}
+.proof li {
+  align-items: flex-start;
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+.proof li:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+.proof-logo {
+  width: 3.6rem;
+  height: 3.6rem;
+}
+.proof small {
+  white-space: nowrap;
+}
+
+/* Project plates: text on one side, a big figure on the other that pokes above the frame */
+.pcard {
+  margin-top: var(--spacing-y-6);
+  transition: box-shadow 0.4s var(--ease-out);
+}
+.pcard:hover {
+  box-shadow: 0.9rem 0.9rem 0 var(--color-line-strong);
+}
+@media (min-width: 58rem) {
+  .pcard {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+  .pcard.flip {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .pcard-visual {
+    margin-top: calc(var(--spacing-y-3) * -1);
+  }
+}
+.pcard .stage {
+  transition: transform 0.4s var(--ease-out);
+}
+.pcard:hover .stage {
+  transform: translate(-0.35rem, -0.35rem);
+}
+.pcard .stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-x-2);
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-line-strong);
+}
+.pcard .stats li {
+  display: block;
+  padding: 0;
+  border-top: 0;
+}
+.pcard .stats strong {
+  display: block;
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem);
+}
+.pcard .stats span {
+  display: block;
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
+.pcard .chips .chip {
+  font-size: var(--font-size-cell);
+}
+.chip {
+  transition:
+    border-color 0.2s var(--ease-out),
+    background 0.2s var(--ease-out);
+}
+.chip:hover {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* Lower sheets answer the pointer too */
+.cert,
+.layer,
+.hl-grid li {
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+.cert:hover,
+.layer:hover,
+.hl-grid li:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+
+@media (min-width: 84rem) {
+  .projects .pcard,
+  .d-visual,
+  .d-sec .layer-grid,
+  .d-sec .dgw,
+  .d-head .d-stats {
+    margin-right: calc(var(--cell-w) * -30);
+  }
+}
+
+/* Stat values can be words: columns adapt to their width instead of colliding */
+.pcard .stats {
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  row-gap: var(--spacing-y-1);
+}
+.pcard .stats strong {
+  font-size: clamp(1.4rem, 1rem + 1vw, 2rem);
+  overflow-wrap: normal;
+}
+
+/* The hero fits one screen: name, words and the desk together */
+.hero h1 {
+  font-size: clamp(3rem, 1.2rem + 5.2vw, 6.6rem);
+  margin-bottom: var(--spacing-y-1);
+}
+.hero-row {
+  align-items: start;
+}
+.desk {
+  min-height: clamp(16rem, 26vw, 22rem);
+}
+.hero {
+  min-height: 0;
+  padding-bottom: var(--spacing-y-2);
+}

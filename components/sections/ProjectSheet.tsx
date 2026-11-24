@@ -7,7 +7,6 @@ import type { SheetId } from "@/content/types";
 import { plain, rich, type Locale } from "@/lib/i18n";
 import ProjectArt from "../art/ProjectArt";
 import DeviceFrame from "../patterns/DeviceFrame";
-import DiagramThumb from "../patterns/DiagramThumb";
 import TechChip from "../patterns/TechChip";
 
 interface Props {
@@ -87,9 +86,6 @@ export default function ProjectSheet({ sheet, locale, t, projects }: Props) {
                 </div>
               </ViewTransition>
             </div>
-            <figure className="pcard-diagram" aria-hidden="true">
-              <DiagramThumb id={`card-${p.slug}`} data={p.architecture} />
-            </figure>
           </article>
         );
       })}
