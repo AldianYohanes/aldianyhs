@@ -1,15 +1,14 @@
 "use client";
 
-// A thin bar across the top: name on the left, five links in the middle. On small screens the links fold into a menu.
-// Scroll-spy marks the section in view with aria-current (DESIGN 11).
+// One sheet list, shown as a rail on wide screens and as a menu on small ones.
+// Scroll-spy marks the sheet in view with aria-current (DESIGN 11).
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { icons } from "./icons";
 
 export interface SheetItem {
-  /** Section ids this link covers (the project link covers three). */
-  keys: string[];
+  key: string;
   no: string;
   label: string;
 }
@@ -25,7 +24,7 @@ export default function SheetNav({ locale, items, labels }: Props) {
   const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
-    const sections = items.flatMap((i) => i.keys).map((k) => document.getElementById(k)).filter((e): e is HTMLElement => !!e);
+    const sections = items.map((i) => document.getElementById(i.key)).filter((e): e is HTMLElement => !!e);
     if (!sections.length) return;
     const io = new IntersectionObserver(
       (entries) => {
@@ -40,10 +39,10 @@ export default function SheetNav({ locale, items, labels }: Props) {
   const list = (
     <ol>
       {items.map((i) => (
-        <li key={i.keys[0]}>
+        <li key={i.key}>
           <Link
-            href={`/${locale}#${i.keys[0]}`}
-            aria-current={current && i.keys.includes(current) ? "true" : undefined}
+            href={`/${locale}#${i.key}`}
+            aria-current={current === i.key ? "true" : undefined}
             onClick={() => {
               if (menu.current) menu.current.open = false;
             }}
@@ -59,6 +58,7 @@ export default function SheetNav({ locale, items, labels }: Props) {
   return (
     <>
       <nav className="rail" aria-label={labels.nav}>
+        <span className="ruler" aria-hidden="true" />
         <Link href={`/${locale}`} className="name">
           {labels.home}
         </Link>

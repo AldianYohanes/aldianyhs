@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition, type CSSProperties } from "react";
 import { getDictionary, getProject } from "@/content";
@@ -8,6 +7,7 @@ import { projectFacts } from "@/content/shared";
 import { stageOf } from "@/content/stage";
 import { hasLocale, locales, plain, rich } from "@/lib/i18n";
 import ProjectArt from "@/components/art/ProjectArt";
+import ButtonLink from "@/components/patterns/ButtonLink";
 import DeviceFrame from "@/components/patterns/DeviceFrame";
 import Diagram from "@/components/patterns/Diagram";
 import TechChip from "@/components/patterns/TechChip";
@@ -45,9 +45,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   return (
     <article className="detail">
-      <Link className="back" href={`/${locale}#${p.sheet}`}>
-        <span aria-hidden="true">←</span> {t.project.back}
-      </Link>
+      <p className="crumb">
+        <ButtonLink id="back" href={`/${locale}#${p.sheet}`}>
+          {t.project.back}
+        </ButtonLink>
+      </p>
 
       <header className="d-head">
         <p className="kicker">
@@ -80,10 +82,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </ul>
         <div className="d-links">
           {p.github ? (
-            <a className="btn solid" href={p.github} target="_blank" rel="noopener noreferrer">
-              {plain(t.project.repositoryOpen)}
-              <span className="sr-only"> {t.a11y.external}</span>
-            </a>
+            <ButtonLink id="repo-link" href={p.github} external externalHint={t.a11y.external}>
+              {rich(t.project.repositoryOpen)}
+            </ButtonLink>
           ) : (
             <p className="d-private">{t.project.repositoryPrivate}</p>
           )}

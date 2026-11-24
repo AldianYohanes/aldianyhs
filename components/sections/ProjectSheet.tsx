@@ -68,7 +68,7 @@ export default function ProjectSheet({ sheet, locale, t, projects }: Props) {
                   <TechChip key={s} name={s} />
                 ))}
               </ul>
-              <Link className="btn solid" href={`/${locale}/projects/${p.slug}`}>
+              <Link className="lk b" href={`/${locale}/projects/${p.slug}`}>
                 {t.projects.open}
               </Link>
             </div>

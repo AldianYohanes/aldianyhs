@@ -18,9 +18,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <Hero locale={locale} t={t} />
+      <Hero locale={locale} t={t} feature={projects.find((x) => x.slug === "museup-os")!} />
       <Proof experience={content.experience} label={t.experience.proof} />
-      <ProjectSheet sheet="business" locale={locale} t={t} projects={projects} first />
+      <ProjectSheet sheet="business" locale={locale} t={t} projects={projects} />
       <ProjectSheet sheet="work" locale={locale} t={t} projects={projects} />
       <ProjectSheet sheet="personal" locale={locale} t={t} projects={projects} />
       <Skills locale={locale} t={t} groups={content.skillGroups} />
