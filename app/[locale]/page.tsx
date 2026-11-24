@@ -5,6 +5,7 @@ import Certifications from "@/components/sections/Certifications";
 import Contact from "@/components/sections/Contact";
 import Experience from "@/components/sections/Experience";
 import Hero from "@/components/sections/Hero";
+import Proof from "@/components/sections/Proof";
 import ProjectSheet from "@/components/sections/ProjectSheet";
 import Skills from "@/components/sections/Skills";
 
@@ -18,6 +19,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <Hero locale={locale} t={t} />
+      <Proof experience={content.experience} label={t.experience.proof} />
       <ProjectSheet sheet="business" locale={locale} t={t} projects={projects} first />
       <ProjectSheet sheet="work" locale={locale} t={t} projects={projects} />
       <ProjectSheet sheet="personal" locale={locale} t={t} projects={projects} />

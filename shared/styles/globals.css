@@ -2806,3 +2806,110 @@ summary {
 .d-stats li {
   grid-template-columns: 1fr;
 }
+
+/* ===== Round 10: proof strip, cards that sink as you scroll past, a hero with depth ===== */
+.proof {
+  margin: -1rem 0 2rem;
+}
+.proof ul {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.proof li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.proof li:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+.proof-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.95rem;
+  background: #f4f3ef;
+  overflow: hidden;
+}
+.proof-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.2rem;
+}
+.proof strong {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.proof div > span {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--color-ink-muted);
+}
+.proof small {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-accent);
+}
+
+/* A card sinks and dims as the next one comes up behind it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pcard {
+      animation: rise linear both, fall linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 55%, exit 20% exit 100%;
+      transform-origin: 50% 0;
+    }
+  }
+}
+@keyframes fall {
+  to {
+    opacity: 0.35;
+    transform: scale(0.94) translateY(-2.5rem);
+  }
+}
+
+/* Hero depth: a receding grid floor and a glow that follows the pointer a little */
+.hero::before {
+  transform: translate3d(calc(var(--px, 0) * -24px), calc(var(--py, 0) * -14px), 0);
+  transition: transform 0.7s var(--ease-out);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 0;
+  height: 56%;
+  z-index: -1;
+  pointer-events: none;
+  --grid: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 3.4rem,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 5.2rem 100%;
+  transform: perspective(540px) rotateX(66deg) translateX(calc(var(--px, 0) * 26px));
+  transform-origin: 50% 100%;
+  transition: transform 0.7s var(--ease-out);
+  -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 88%);
+  mask-image: linear-gradient(to top, #000 8%, transparent 88%);
+  opacity: 0.9;
+}

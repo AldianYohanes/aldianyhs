@@ -144,9 +144,14 @@ export default function HeroParticles() {
       const r = cv.getBoundingClientRect();
       pointer.x = e.clientX - r.left;
       pointer.y = e.clientY - r.top;
+      // The glow and the grid floor lean a little toward the pointer (CSS reads --px and --py).
+      box.style.setProperty("--px", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+      box.style.setProperty("--py", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
     };
     const onLeave = () => {
       pointer.x = pointer.y = -999;
+      box.style.setProperty("--px", "0");
+      box.style.setProperty("--py", "0");
     };
 
     document.fonts.ready.then(() => {
