@@ -33,7 +33,7 @@
   --color-line-strong: #8e8b84;
   --color-accent: #3d5a80;
 
-  --font-serif: var(--f-serif), Georgia, "Times New Roman", serif;
+  --font-serif: var(--f-serif), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-mono: var(--f-mono), ui-monospace, Menlo, Consolas, monospace;
   --font-hand: var(--f-hand), "Bradley Hand", cursive;
 

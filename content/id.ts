@@ -454,7 +454,7 @@ export const id: LocaleContent = {
       tagline: "Sistem informasi klinik dan apotek daring, dari magang saya.",
       stats: [
         {
-          "value": "Multi-repo",
+          "value": "Multi‑repo",
           "label": "tiap front end di repositorinya sendiri"
         },
         {

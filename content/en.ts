@@ -455,7 +455,7 @@ export const en: LocaleContent = {
       tagline: "Clinic information system and e-pharmacy, from my internship.",
       stats: [
         {
-          "value": "Multi-repo",
+          "value": "Multi‑repo",
           "label": "each front end in its own repository"
         },
         {

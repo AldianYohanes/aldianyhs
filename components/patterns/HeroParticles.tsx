@@ -94,36 +94,46 @@ export default function HeroParticles() {
 
     function draw() {
       cx.clearRect(0, 0, W, H);
-      cx.globalAlpha = 0.55;
-      cx.strokeStyle = ink;
-      cx.lineWidth = 1.5;
+      // The name is solid. Dots only show while they are away from their place: they rush in on load and
+      // spray out from the pointer, so at rest the name is clean and readable.
+      cx.fillStyle = ink;
       for (const l of lines) {
         cx.font = l.font;
-        cx.strokeText(l.text, l.x, l.base);
+        cx.fillText(l.text, l.x, l.base);
+      }
+      cx.fillStyle = accent;
+      for (const p of dots) {
+        const away = Math.hypot(p.x - p.hx, p.y - p.hy);
+        if (away < 2.5) continue;
+        cx.globalAlpha = Math.min(1, (away - 2.5) / 12);
+        cx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
       }
       cx.globalAlpha = 1;
-      cx.fillStyle = accent;
-      for (const p of dots) cx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
     }
 
-    const tick = () => {
+    let last = 0;
+    const tick = (now: number) => {
+      // Time-based: a slow device settles in the same seconds as a fast one (steps are capped for stability).
+      const step = Math.min(6, Math.max(0.5, last ? (now - last) / 16.7 : 1));
+      last = now;
+      const damp = Math.pow(0.86, step);
       if (visible && !document.hidden) {
         for (const p of dots) {
           const dx = p.x - pointer.x;
           const dy = p.y - pointer.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < 14000) {
-            const f = (1 - d2 / 14000) * 3.2;
+            const f = (1 - d2 / 14000) * 3.2 * step;
             const d = Math.sqrt(d2) || 1;
             p.vx += (dx / d) * f;
             p.vy += (dy / d) * f;
           }
-          p.vx += (p.hx - p.x) * 0.045;
-          p.vy += (p.hy - p.y) * 0.045;
-          p.vx *= 0.86;
-          p.vy *= 0.86;
-          p.x += p.vx;
-          p.y += p.vy;
+          p.vx += (p.hx - p.x) * 0.045 * step;
+          p.vy += (p.hy - p.y) * 0.045 * step;
+          p.vx *= damp;
+          p.vy *= damp;
+          p.x += p.vx * step;
+          p.y += p.vy * step;
         }
         draw();
       }

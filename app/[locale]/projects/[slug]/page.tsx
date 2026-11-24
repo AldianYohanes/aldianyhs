@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import { getDictionary, getProject } from "@/content";
 import { projectFacts } from "@/content/shared";
+import { stageOf } from "@/content/stage";
 import { hasLocale, locales, plain, rich } from "@/lib/i18n";
 import ProjectArt from "@/components/art/ProjectArt";
 import DeviceFrame from "@/components/patterns/DeviceFrame";
@@ -79,7 +80,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <div className="d-visual">
+      <div className="d-visual stage" style={{ "--stage": stageOf(p.slug) } as CSSProperties}>
         <ViewTransition name={`art-${p.slug}`}>
           {p.shots.length > 0 ? (
             <div className="d-shots">

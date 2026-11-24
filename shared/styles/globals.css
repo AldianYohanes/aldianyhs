@@ -2659,3 +2659,150 @@ summary {
 :root[data-theme="light"] .iso-art-light {
   display: block;
 }
+
+/* ===== Round 9: bold sans, solid name, colour stages, a louder accent ===== */
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  color: var(--color-ink);
+  -webkit-text-stroke: 0;
+}
+.hero .statement {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.projects-head h2,
+.sheet-head h2,
+.d-sec > h2 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.pcard-main h3,
+.d-head h1 {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.pcard-tag,
+.d-tag,
+.d-lede {
+  font-weight: 450;
+  letter-spacing: -0.012em;
+}
+.stats strong {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: clamp(2.1rem, 1.3rem + 2.2vw, 3.5rem);
+}
+.layer h3,
+.job h3,
+.story-item h3 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Stage: a coloured backdrop per project, so the picture pops off the dark card */
+.stage {
+  --stage: var(--color-accent);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--stage) 45%, transparent);
+  background:
+    radial-gradient(72% 82% at 16% 8%, color-mix(in srgb, var(--stage) 78%, transparent), transparent 64%),
+    radial-gradient(60% 70% at 94% 98%, color-mix(in srgb, var(--stage) 52%, #000), transparent 68%),
+    color-mix(in srgb, var(--stage) 24%, #0a0b0a);
+  box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--stage) 60%, transparent);
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, #fff 18%, transparent) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(135deg, #000, transparent 70%);
+  opacity: 0.5;
+}
+.stage .device {
+  transform: rotate(-1.4deg);
+  filter: drop-shadow(0 28px 36px rgb(0 0 0 / 0.55));
+}
+.stage .art-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.stage .iso-art-light {
+  display: none !important;
+}
+.stage .iso-art-dark {
+  display: block !important;
+}
+.d-visual.stage {
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--stage) 65%, transparent);
+}
+.pcard-visual {
+  align-self: stretch;
+}
+.pcard-visual .stage {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* A louder accent: filled buttons, filled nav state, status pill */
+.btn.solid {
+  min-height: 3.6rem;
+  padding: 0 2.1rem;
+  font-size: 1.15rem;
+  color: #0c0d0c;
+  box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--color-accent) 75%, transparent);
+}
+:root[data-theme="light"] .btn.solid {
+  color: #fff;
+}
+.btn {
+  min-height: 3.6rem;
+  font-size: 1.15rem;
+}
+@media (min-width: 58rem) {
+  .rail a[aria-current="true"] {
+    background: var(--color-accent);
+    color: #0c0d0c;
+  }
+  :root[data-theme="light"] .rail a[aria-current="true"] {
+    color: #fff;
+  }
+  .rail a[aria-current="true"] .m {
+    opacity: 0.7;
+  }
+}
+.pcard .state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent);
+  font-size: 1rem;
+}
+.kicker {
+  font-weight: 600;
+}
+
+.stats li {
+  grid-template-columns: minmax(9.5rem, 15rem) 1fr;
+}
+.stats strong {
+  font-size: clamp(1.9rem, 1.2rem + 2vw, 3.2rem);
+}
+.d-stats li {
+  grid-template-columns: 1fr;
+}

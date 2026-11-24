@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Newsreader } from "next/font/google";
+import { Caveat, Geist } from "next/font/google";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import "../../shared/styles/globals.css";
@@ -10,7 +10,8 @@ import AsciiFieldLoader from "@/components/patterns/AsciiFieldLoader";
 import Controls from "@/components/patterns/Controls";
 import SheetNav from "@/components/patterns/SheetNav";
 
-const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--f-serif", display: "swap" });
+// One sans for headings and text: bold and tight at display sizes.
+const serif = Geist({ subsets: ["latin"], variable: "--f-serif", display: "swap" });
 const hand = Caveat({ subsets: ["latin"], weight: "500", variable: "--f-hand", display: "swap" });
 // Self-hosted JetBrains Mono, no-ligature build, with full box drawing and block coverage (DESIGN 6.1).
 const mono = localFont({

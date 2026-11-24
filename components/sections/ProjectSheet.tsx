@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import type { Dictionary, Project } from "@/content";
+import { stageOf } from "@/content/stage";
 import type { SheetId } from "@/content/types";
 import { plain, rich, type Locale } from "@/lib/i18n";
 import ProjectArt from "../art/ProjectArt";
@@ -63,15 +64,17 @@ export default function ProjectSheet({ sheet, locale, t, projects }: Props) {
             </div>
             <div className="pcard-visual">
               <ViewTransition name={`art-${p.slug}`}>
-                {shot ? (
-                  <DeviceFrame>
-                    <Image src={shot.src} width={shot.w} height={shot.h} alt={p.shotAlts[0]} sizes="(min-width: 58rem) 55vw, 100vw" />
-                  </DeviceFrame>
-                ) : (
-                  <div className="art-panel">
-                    <ProjectArt slug={p.slug} t={t.art} />
-                  </div>
-                )}
+                <div className="stage" style={{ "--stage": stageOf(p.slug) } as CSSProperties}>
+                  {shot ? (
+                    <DeviceFrame>
+                      <Image src={shot.src} width={shot.w} height={shot.h} alt={p.shotAlts[0]} sizes="(min-width: 58rem) 55vw, 100vw" />
+                    </DeviceFrame>
+                  ) : (
+                    <div className="art-panel">
+                      <ProjectArt slug={p.slug} t={t.art} />
+                    </div>
+                  )}
+                </div>
               </ViewTransition>
             </div>
             <figure className="pcard-diagram" aria-hidden="true">
