@@ -1,13 +1,16 @@
 # aldianyhs
 
-Personal portfolio of Aldian Yohanes. Next.js 16, React 19, Tailwind 4.
+Personal portfolio of Aldian Yohanes. Next.js 16, React 19, Tailwind 4. Indonesian and English (`/id`, `/en`).
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
 npm run build
+npm run lint
+npm run typecheck
+npm test
 ```
 
-- Content lives in `lib/content.ts`.
-- Brand tokens and rules are in `BRAND.md`.
-- Optional assets: `public/images/profile.jpg`, `public/cv/Aldian-Yohanes-CV.pdf`, and project covers (`public/images/<name>.png`, see `lib/content.ts`).
+- Design rules and tokens: `design-system/DESIGN.md`, `design-system/tokens.css`. Project rules: `CLAUDE.md`.
+- Content: typed files in `content/` (shared facts in `shared.ts`, text in `en.ts` and `id.ts`). UI strings: `messages/`.
+- Optional asset: `public/cv/Aldian-Yohanes-CV.pdf` (the CV link appears only when the file exists).

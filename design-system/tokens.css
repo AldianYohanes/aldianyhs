@@ -1,0 +1,83 @@
+/* Design tokens. Source of truth: design-system/DESIGN.md sections 4, 5 and 12.
+   Components use the semantic tokens only. Dark mode overrides the same names. */
+
+:root {
+  /* The cell (DESIGN 4.1). JetBrains Mono advance is 600/1000. */
+  --mono-advance: 0.6;
+  --font-size-cell: clamp(0.8125rem, 0.76rem + 0.25vw, 1rem);
+  --cell-w: calc(var(--font-size-cell) * var(--mono-advance));
+  --cell-h: calc(var(--font-size-cell) * 1.5);
+
+  /* Line weights (DESIGN 5.4) */
+  --stroke-hair: 1px;
+  --stroke-strong: 2px;
+  --stroke-sketch: 1.5px;
+
+  /* Motion (DESIGN 12.2) */
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 560ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-inout: cubic-bezier(0.6, 0, 0.2, 1);
+
+  color-scheme: light;
+}
+
+@theme {
+  --color-paper: #f2f1ee;
+  --color-surface: #e9e8e4;
+  --color-ink: #1b1b1a;
+  --color-ink-muted: #5f5d58;
+  --color-line: #cfcdc7;
+  --color-line-strong: #8e8b84;
+  --color-accent: #3d5a80;
+
+  --font-serif: var(--f-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--f-mono), ui-monospace, Menlo, Consolas, monospace;
+  --font-hand: var(--f-hand), "Bradley Hand", cursive;
+
+  /* Spacing in cells (DESIGN 5.3): x-N is N cell widths, y-N is N cell heights. */
+  --spacing-x-half: calc(var(--cell-w) * 0.5);
+  --spacing-x-1: var(--cell-w);
+  --spacing-x-2: calc(var(--cell-w) * 2);
+  --spacing-x-3: calc(var(--cell-w) * 3);
+  --spacing-x-4: calc(var(--cell-w) * 4);
+  --spacing-x-6: calc(var(--cell-w) * 6);
+  --spacing-x-8: calc(var(--cell-w) * 8);
+  --spacing-x-12: calc(var(--cell-w) * 12);
+  --spacing-x-16: calc(var(--cell-w) * 16);
+  --spacing-y-half: calc(var(--cell-h) * 0.5);
+  --spacing-y-1: var(--cell-h);
+  --spacing-y-2: calc(var(--cell-h) * 2);
+  --spacing-y-3: calc(var(--cell-h) * 3);
+  --spacing-y-4: calc(var(--cell-h) * 4);
+  --spacing-y-6: calc(var(--cell-h) * 6);
+  --spacing-y-8: calc(var(--cell-h) * 8);
+  --spacing-y-12: calc(var(--cell-h) * 12);
+  --spacing-y-16: calc(var(--cell-h) * 16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: #1a1a18;
+    --color-surface: #232321;
+    --color-ink: #e8e6e1;
+    --color-ink-muted: #a09d96;
+    --color-line: #3a3936;
+    --color-line-strong: #6b6963;
+    --color-accent: #8fa9d1;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-paper: #1a1a18;
+  --color-surface: #232321;
+  --color-ink: #e8e6e1;
+  --color-ink-muted: #a09d96;
+  --color-line: #3a3936;
+  --color-line-strong: #6b6963;
+  --color-accent: #8fa9d1;
+  color-scheme: dark;
+}
