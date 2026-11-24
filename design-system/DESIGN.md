@@ -93,7 +93,7 @@ One cell is the advance width of the mono font at the base size by one line of v
 ```css
 :root {
   --mono-advance: 0.6;                        /* font-specific, set when the mono font is chosen */
-  --font-size-cell: clamp(0.8125rem, 0.76rem + 0.25vw, 1rem); /* (proposal) fluid */
+  --font-size-cell: clamp(0.9375rem, 0.85rem + 0.3vw, 1rem); /* fluid; never under 15px (readability round, Nov 2026) */
   --cell-w: calc(var(--font-size-cell) * var(--mono-advance));
   --cell-h: calc(var(--font-size-cell) * 1.5);
 }
@@ -509,3 +509,6 @@ Enforced with Lighthouse CI in the pipeline. Real-user data through Vercel Speed
 - Automated changelog and release PRs with release-please.
 - Deprecations get one release of notice in the changelog before removal.
 - Changes to this file go through the same commit rules as code.
+
+## Readability round (Nov 2026)
+The page is dark by default with one mint accent, a particle hero, one large card per project (facts, the real app or its drawing, the architecture), and a thin top bar. Rail, sheet numbers and title blocks are hidden. Text sizes: body about 20px, labels 16-17px, card titles 42-88px, nothing under 15px. Screenshots in project cards are real captures only; a project without one shows its drawing.

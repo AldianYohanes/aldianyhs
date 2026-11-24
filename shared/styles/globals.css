@@ -2132,3 +2132,12 @@ body::after {
   flex: 1 1 12rem;
   min-width: 0;
 }
+
+/* Phones: the cell never drops below 15px, and nothing scrolls sideways */
+:root {
+  --font-size-cell: clamp(0.9375rem, 0.85rem + 0.3vw, 1rem);
+}
+html,
+body {
+  overflow-x: clip;
+}

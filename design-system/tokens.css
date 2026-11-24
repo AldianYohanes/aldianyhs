@@ -4,7 +4,7 @@
 :root {
   /* The cell (DESIGN 4.1). JetBrains Mono advance is 600/1000. */
   --mono-advance: 0.6;
-  --font-size-cell: clamp(0.8125rem, 0.76rem + 0.25vw, 1rem);
+  --font-size-cell: clamp(0.9375rem, 0.85rem + 0.3vw, 1rem);
   --cell-w: calc(var(--font-size-cell) * var(--mono-advance));
   --cell-h: calc(var(--font-size-cell) * 1.5);
 
