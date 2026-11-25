@@ -6,6 +6,7 @@ import "../../shared/styles/globals.css";
 import { getDictionary, getProjects } from "@/content";
 import { person, sheetNumber, sheetOrder } from "@/content/shared";
 import { hasLocale, locales, otherLocale, plain } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 import AsciiFieldLoader from "@/components/patterns/AsciiFieldLoader";
 import CommandPalette, { type PaletteItem } from "@/components/patterns/CommandPalette";
 import Controls from "@/components/patterns/Controls";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!hasLocale(locale)) return {};
   const t = getDictionary(locale);
   return {
-    metadataBase: new URL("https://aldianyhs.vercel.app"), // TODO: replace with the final domain
+    metadataBase: new URL(siteUrl),
     title: { default: plain(t.meta.title), template: t.meta.titleTemplate },
     description: plain(t.meta.description),
     alternates: { canonical: `/${locale}`, languages: { id: "/id", en: "/en", "x-default": "/en" } },
