@@ -2878,3 +2878,19 @@ html {
 .story-item > div {
   padding: 0 0 var(--spacing-y-2);
 }
+
+/* Header numbers on the project page stack like the plate numbers do */
+.d-head .d-stats li {
+  grid-template-columns: 1fr;
+}
+
+/* Small screens: labels sit above their text so the words get the full width */
+@media (max-width: 40rem) {
+  .pb > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .pcard {
+    padding: 0.9rem;
+  }
+}

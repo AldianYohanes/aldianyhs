@@ -143,21 +143,30 @@ export default function Interactions({ locale, labels }: { locale: string; label
         ring.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         raf = requestAnimationFrame(loop);
       };
-      const move = (e: PointerEvent) => {
-        tx = e.clientX;
-        ty = e.clientY;
-        ring.dataset.on = "1";
-        const hit = (e.target as Element).closest<HTMLElement>(INTERACTIVE);
+      const read = (target: Element | null) => {
+        const hit = target?.closest<HTMLElement>(INTERACTIVE) ?? null;
         const label = hit?.closest<HTMLElement>("[data-cursor]")?.dataset.cursor ?? "";
         ring.dataset.state = hit ? "link" : "";
         if (tag.textContent !== label) tag.textContent = label;
       };
+      const move = (e: PointerEvent) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        ring.dataset.on = "1";
+        read(e.target as Element);
+      };
+      // The page can scroll under a still cursor, so look again at what is under it.
+      const rescan = () => {
+        if (ring.dataset.on) read(document.elementFromPoint(tx, ty));
+      };
       const leave = () => delete ring.dataset.on;
+      addEventListener("scroll", rescan, { passive: true });
       addEventListener("pointermove", move, { passive: true });
       document.documentElement.addEventListener("mouseleave", leave);
       raf = requestAnimationFrame(loop);
       cleanups.push(() => {
         cancelAnimationFrame(raf);
+        removeEventListener("scroll", rescan);
         removeEventListener("pointermove", move);
         document.documentElement.removeEventListener("mouseleave", leave);
         ring.remove();
@@ -336,13 +345,16 @@ export default function Interactions({ locale, labels }: { locale: string; label
       }
       const links = [...document.querySelectorAll<HTMLAnchorElement>(".d-toc a")];
       if (links.length) {
-        const targets = links.map((a) => document.querySelector<HTMLElement>(a.getAttribute("href") ?? "")).filter((x): x is HTMLElement => !!x);
+        const targets = links
+          .map((a) => document.querySelector<HTMLElement>(a.getAttribute("href") ?? ""))
+          .map((h) => (h ? h.closest<HTMLElement>("section") ?? h : null))
+          .filter((x): x is HTMLElement => !!x);
         const tio = new IntersectionObserver(
           (entries) => {
             for (const e of entries) {
               if (!e.isIntersecting) continue;
               links.forEach((a) => {
-                if (a.getAttribute("href") === `#${(e.target as HTMLElement).id}`) a.setAttribute("aria-current", "true");
+                if (a.getAttribute("href") === `#${(e.target as HTMLElement).querySelector("[id]")?.id ?? (e.target as HTMLElement).id}`) a.setAttribute("aria-current", "true");
                 else a.removeAttribute("aria-current");
               });
             }
