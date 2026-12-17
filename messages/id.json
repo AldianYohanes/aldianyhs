@@ -27,6 +27,7 @@
     "work": "Proyek kerja",
     "personal": "Proyek pribadi",
     "skills": "Keahlian",
+    "process": "Proses",
     "certifications": "Sertifikasi",
     "experience": "Pengalaman",
     "contact": "Kontak"
@@ -94,6 +95,59 @@
   },
   "skills": {
     "intro": "Alat yang pernah saya pakai sampai jadi produk, dikelompokkan menurut fungsinya."
+  },
+  "process": {
+    "diagram": {
+      "caption": "Alur angka dari sumbernya sampai ke halaman ini",
+      "nodes": {
+        "github": {
+          "label": "GitHub",
+          "detail": "Jumlah kontribusi setahun terakhir beserta kalendernya. Tokennya hanya disimpan di server."
+        },
+        "wakatime": {
+          "label": "WakaTime",
+          "detail": "Total jam ngoding dan bahasa yang paling sering dipakai. Tokennya hanya disimpan di server."
+        },
+        "umami": {
+          "label": "Umami",
+          "detail": "Catatan kunjungan situs ini dari server <en>analytics</en> yang saya jalankan sendiri. Kuncinya hanya disimpan di server."
+        },
+        "monkeytype": {
+          "label": "Monkeytype",
+          "detail": "Rekor kecepatan mengetik dari profil publik, jadi tidak perlu kunci."
+        },
+        "fetcher": {
+          "label": "Pengambil data",
+          "detail": "Tiap sumber diambil sendiri-sendiri dengan batas 8 detik. Kalau satu gagal, yang lain tetap tampil."
+        },
+        "cache": {
+          "label": "Cache 24 jam",
+          "detail": "Hasilnya disimpan 24 jam, jadi halaman tetap statis dan batas permintaan tiap layanan jauh dari tersentuh. Kalau pembaruan gagal, angka lama yang dipakai."
+        },
+        "page": {
+          "label": "Halaman",
+          "detail": "Angkanya sudah tertulis di halaman ini sejak dibuat, jadi peramban kamu tidak perlu mengambilnya lagi."
+        }
+      }
+    },
+    "notConnected": "belum tersambung",
+    "legendDashed": "Garis putus-putus: sumber belum tersambung",
+    "github": "Kontribusi GitHub setahun terakhir",
+    "wakatime": "Jam ngoding sejak pakai WakaTime",
+    "pageviews": "Halaman dibuka dalam 12 bulan terakhir",
+    "visitors": "Pengunjung unik dalam 12 bulan terakhir",
+    "speed": "Kata per menit saat mengetik",
+    "speedDetail": "Kata per menit, tes {seconds} detik dengan akurasi {accuracy}%",
+    "takenOn": "Diambil",
+    "pending": "Menyusul",
+    "unavailable": "Belum bisa diambil",
+    "calendar": {
+      "total": "{count} kontribusi dalam setahun",
+      "busiest": "Paling ramai {date}, {count} kontribusi",
+      "less": "Sedikit",
+      "more": "banyak"
+    },
+    "languages": "Bahasa yang paling sering dipakai"
   },
   "certifications": {
     "intro": "Kursus dan tes yang berkaitan dengan pekerjaan perangkat lunak.",

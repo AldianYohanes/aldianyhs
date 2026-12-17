@@ -11,6 +11,8 @@ export interface DiagramNode {
   detail?: string;
   /** Primary nodes are drawn with a double line (DESIGN 9.3). */
   primary?: boolean;
+  /** Row in the vertical layout, for siblings that would be too wide for a phone side by side. Set it on every node or on none. */
+  row?: number;
 }
 
 export interface DiagramEdge {

@@ -46,7 +46,7 @@ Not yet built: `tokens`, `ascii`, `test:e2e`, Stylelint design rules, Lighthouse
 ```
 app/[locale]/...            routes (id, en)
 components/patterns/        SheetFrame, TitleBlock, Annotation, Diagram, AsciiField, ...
-components/sections/        Hero, ProjectList, Skills, Certifications, Experience, Contact
+components/sections/        Hero, ProjectList, Skills, Process, Certifications, Experience, Contact
 design-system/              DESIGN.md, tokens.css
 content/                    typed content per locale (en.ts, id.ts) and shared data
 messages/{id,en}.json       UI strings

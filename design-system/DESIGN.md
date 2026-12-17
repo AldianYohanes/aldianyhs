@@ -24,7 +24,7 @@ This file is the source of truth for how the portfolio looks, moves, and reads. 
 | Audience | Fellow developers |
 | Impression to leave | "This person is strong at software architecture." |
 | Languages | Indonesian and English, full i18n |
-| Sections | Hero, Business Projects, Work Projects, Personal Projects, Skills, Certifications, Experiences, Contact |
+| Sections | Hero, Business Projects, Work Projects, Personal Projects, Skills, Process, Certifications, Experiences, Contact |
 | Stack | React, Next.js, TypeScript, Tailwind CSS v4 (CSS used where Tailwind cannot reach), shadcn as the base |
 | Deployment | Vercel only |
 | Maintainer | One person |
@@ -78,7 +78,7 @@ Clean drawing, human markup. The base is exact; the imperfection lives only in t
 - Stock hero copy ("Hi, I'm ..., a passionate developer").
 - Decorative ASCII that has no job. ASCII is a UI language here, not wallpaper.
 
-**Numbers are allowed only as sheet numbers and sequence markers.** Sheet numbers (01 to 08) are legitimate because the sections are a drawing set. Flow-diagram step numbers are legitimate because the steps are a sequence. Nothing else gets numbered.
+**Numbers are allowed only as sheet numbers and sequence markers.** Sheet numbers (01 to 09) are legitimate because the sections are a drawing set. Flow-diagram step numbers are legitimate because the steps are a sequence. Nothing else gets numbered.
 
 **Before shipping any screen, ask:** would this look identical on a different developer's portfolio? If yes, find the choice that makes it specific to this one.
 
@@ -353,8 +353,8 @@ tokens -> primitives -> patterns -> sections
 |---|---|---|
 | Tokens | CSS variables | color, type, space, motion, ramps |
 | Primitives | shadcn components restyled through tokens | Button, Input, Dialog, Tabs, Tooltip, Command |
-| Patterns | Portfolio-specific compositions | SheetFrame, TitleBlock, AsciiBorder, Annotation, Callout, DimensionLine, Diagram, ProjectHeader, LocaleSwitch, ThemeSwitch |
-| Sections | Full page sections | Hero, ProjectList, ProjectDetail, SkillsMatrix, CertList, ExperienceTimeline, Contact |
+| Patterns | Portfolio-specific compositions | SheetFrame, TitleBlock, AsciiBorder, Annotation, Callout, DimensionLine, Diagram, ContributionCalendar, ProjectHeader, LocaleSwitch, ThemeSwitch |
+| Sections | Full page sections | Hero, ProjectList, ProjectDetail, SkillsMatrix, Process, CertList, ExperienceTimeline, Contact |
 
 ### 10.2 shadcn rules
 
@@ -385,7 +385,7 @@ When something is missing:
 
 Three coordinated mechanisms sharing one route registry.
 
-1. **Sheet index (desktop rail).** Sheets 01 to 08 with scroll-spy. Current sheet is marked in accent.
+1. **Sheet index (desktop rail).** Sheets 01 to 09 with scroll-spy. Current sheet is marked in accent.
 2. **Nav-wheel (mobile).** A radial selector in a bottom corner within thumb reach.
    - Opens on tap, rotates, snaps to a sheet, and follows scroll-spy.
    - Targets are at least 44px.

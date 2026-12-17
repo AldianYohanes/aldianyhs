@@ -27,6 +27,7 @@
     "work": "Work projects",
     "personal": "Personal projects",
     "skills": "Skills",
+    "process": "Process",
     "certifications": "Certifications",
     "experience": "Experience",
     "contact": "Contact"
@@ -94,6 +95,59 @@
   },
   "skills": {
     "intro": "Tools I have shipped something with, grouped by what they do."
+  },
+  "process": {
+    "diagram": {
+      "caption": "How the numbers travel from their sources to this page",
+      "nodes": {
+        "github": {
+          "label": "GitHub",
+          "detail": "Contributions over the past year, with their calendar. The token stays on the server."
+        },
+        "wakatime": {
+          "label": "WakaTime",
+          "detail": "Total hours coded and the languages used most. The token stays on the server."
+        },
+        "umami": {
+          "label": "Umami",
+          "detail": "Visits to this site, recorded by an analytics server I host myself. The key stays on the server."
+        },
+        "monkeytype": {
+          "label": "Monkeytype",
+          "detail": "Typing speed record from the public profile, so no key is needed."
+        },
+        "fetcher": {
+          "label": "Fetcher",
+          "detail": "Each source is fetched on its own with an 8 second limit. If one fails, the others still show."
+        },
+        "cache": {
+          "label": "24h cache",
+          "detail": "Results are kept for 24 hours, so the page stays static and no rate limit is ever close. If a refresh fails, the old number stays."
+        },
+        "page": {
+          "label": "Page",
+          "detail": "The numbers are written into the page when it is built, so your browser never has to fetch them."
+        }
+      }
+    },
+    "notConnected": "not connected yet",
+    "legendDashed": "Dashed lines: source not connected yet",
+    "github": "GitHub contributions in the past year",
+    "wakatime": "Hours coded since I started using WakaTime",
+    "pageviews": "Page views in the last 12 months",
+    "visitors": "Unique visitors in the last 12 months",
+    "speed": "Typing speed in words per minute",
+    "speedDetail": "Words per minute, {seconds} second test at {accuracy}% accuracy",
+    "takenOn": "Taken on",
+    "pending": "Coming later",
+    "unavailable": "Could not be fetched",
+    "calendar": {
+      "total": "{count} contributions in a year",
+      "busiest": "Busiest on {date} with {count} contributions",
+      "less": "Fewer",
+      "more": "more"
+    },
+    "languages": "Most used languages"
   },
   "certifications": {
     "intro": "Courses and tests relevant to software work.",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { notFound } from "next/navigation";
 import "../../shared/styles/globals.css";
 import { getDictionary, getProjects } from "@/content";
@@ -66,6 +67,7 @@ export default async function RootLayout({
   const t = getDictionary(locale);
   const items = sheetOrder.map((key) => ({ key, no: sheetNumber(key), label: t.sheets[key] }));
   const p = t.interact.palette;
+  const { NEXT_PUBLIC_UMAMI_SCRIPT_URL: umamiSrc, NEXT_PUBLIC_UMAMI_WEBSITE_ID: umamiSite } = process.env;
   const jump: PaletteItem[] = [
     ...sheetOrder.map((key) => ({ id: `s-${key}`, group: p.sheets, label: `${sheetNumber(key)}  ${t.sheets[key]}`, href: `/${locale}#${key}` })),
     ...getProjects(locale).map((x) => ({ id: `p-${x.slug}`, group: p.projects, label: x.name, href: `/${locale}/projects/${x.slug}` })),
@@ -92,6 +94,7 @@ export default async function RootLayout({
         <main id="main" className="page">
           <div className="col">{children}</div>
         </main>
+        {umamiSrc && umamiSite && <Script src={umamiSrc} data-website-id={umamiSite} />}
       </body>
     </html>
   );

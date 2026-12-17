@@ -93,6 +93,7 @@ const box = (x: number, y: number, w: number, h: number) =>
 
 export async function layoutDiagram(id: string, data: DiagramData, direction: Direction): Promise<Layout> {
   const sizes = new Map(data.nodes.map((n) => [n.id, { w: nodeWidth(n.label), h: NODE_H }]));
+  const rows = direction === "DOWN" && data.nodes.some((n) => n.row !== undefined);
   const graph: ElkNode = await elk.layout({
     id: "root",
     layoutOptions: {
@@ -103,8 +104,14 @@ export async function layoutDiagram(id: string, data: DiagramData, direction: Di
       "elk.layered.spacing.nodeNodeBetweenLayers": direction === "RIGHT" ? "84" : "72",
       "elk.layered.spacing.edgeNodeBetweenLayers": "24",
       "elk.padding": `[top=${PAD},left=${PAD},bottom=${PAD},right=${PAD}]`,
+      ...(rows && { "elk.partitioning.activate": "true" }),
     },
-    children: data.nodes.map((n) => ({ id: n.id, width: sizes.get(n.id)!.w, height: NODE_H })),
+    children: data.nodes.map((n) => ({
+      id: n.id,
+      width: sizes.get(n.id)!.w,
+      height: NODE_H,
+      ...(rows && { layoutOptions: { "elk.partitioning.partition": String(n.row ?? 0) } }),
+    })),
     edges: data.edges.map((e, i) => ({ id: `e${i}`, sources: [e.from], targets: [e.to] })),
   });
 

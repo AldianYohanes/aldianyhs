@@ -21,6 +21,7 @@ export const sheetOrder = [
   "work",
   "personal",
   "skills",
+  "process",
   "certifications",
   "experience",
   "contact",

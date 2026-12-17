@@ -34,15 +34,21 @@ const REVEAL = [
 
 const INTERACTIVE = "a, button, summary, .job, [data-cursor]";
 
+// A leading number, grouped in either locale ("7,316", "48.000") or plain, then any suffix.
+const NUMBER = /^(\d{1,3}(?:[.,]\d{3})+|\d+)(.*)$/;
+
 function countUp(el: HTMLElement) {
-  const m = (el.dataset.final ?? "").match(/^(\d+)(.*)$/);
+  const final = el.dataset.final ?? "";
+  const m = final.match(NUMBER);
   if (!m) return;
-  const n = Number(m[1]);
+  const n = Number(m[1].replace(/[.,]/g, ""));
+  const separator = m[1].match(/[.,]/)?.[0] ?? "";
   const suffix = m[2];
+  const format = (v: number) => String(v).replace(/\B(?=(\d{3})+$)/g, separator);
   const t0 = performance.now();
   const tick = (now: number) => {
     const k = Math.min(1, (now - t0) / 900);
-    el.textContent = `${Math.round(n * (1 - Math.pow(1 - k, 3)))}${suffix}`;
+    el.textContent = k < 1 ? `${format(Math.round(n * (1 - Math.pow(1 - k, 3))))}${suffix}` : final;
     if (k < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -90,9 +96,10 @@ export default function Interactions({ locale, labels }: { locale: string; label
       );
       document.querySelectorAll<HTMLElement>(".stats strong").forEach((el) => {
         const text = el.textContent ?? "";
-        if (!/^\d+(\D.*)?$/.test(text) || /[-‑–]/.test(text)) return;
+        const m = text.match(NUMBER);
+        if (!m || /[-‑–]/.test(text)) return;
         el.dataset.final = text;
-        const suffix = text.replace(/^\d+/, "");
+        const suffix = m[2];
         if (el.getBoundingClientRect().top < innerHeight * 0.9) {
           countUp(el);
         } else {
